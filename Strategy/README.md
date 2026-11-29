@@ -1,45 +1,45 @@
 # Strategy
 
-The latest daily scan is 2026-11-28. Its thesis is that source channels and evaluation generators are part of the authority and evidence boundary.
+The latest daily scan is 2026-11-29. Its thesis is that authority and evidence must remain bound to exact capability definitions, access paths, and handoff obligations.
 
 ## Latest findings
 
-### Bind workspace context to source authority
+### Invalidate grants when capability definitions change
 
-Summary: Pydantic AI v2.77.0 keeps repository files below operator authority out of model instructions. Low-authority skills, memory, and repository context arrive through tools or attributed data.
+Summary: xagent v0.8.7 invalidates team-member MCP grants when definitions change, records OAuth initiation paths, and returns structured completed-run results.
 
-Analysis: [Bind workspace context to source authority](2026-11-28/sovereignty.md#1-bind-workspace-context-to-source-authority)
+Analysis: [Invalidate grants when capability definitions change](2026-11-29/sovereignty.md#1-invalidate-grants-when-capability-definitions-change)
 
-Core sources: [Pydantic AI v2.77.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0), [authority-aware workspace PR](https://github.com/pydantic/pydantic-ai/pull/11837)
-
-Implementable now:
-- per-file authority and provenance
-- instruction-channel admission controls
-- tool-mediated low-authority reads
-- planted-instruction channel tests
-
-Implementability score: **0.93**
-
-### Evaluate monitors across attack-policy envelopes
-
-Summary: The same held-out monitor produced false-negative rates from 0.5% to 23.0% depending on attack method and optimization. One weak attacker can create false confidence.
-
-Analysis: [Evaluate monitors across attack-policy envelopes](2026-11-28/sovereignty.md#2-evaluate-monitors-across-attack-policy-envelopes)
-
-Core source: [Attack Policy Selection can Mislead Monitor Evaluators](https://arxiv.org/abs/2611.34934v1)
+Core source: [xagent v0.8.7](https://github.com/xorbitsai/xagent/releases/tag/v0.8.7)
 
 Implementable now:
-- versioned attack policies and budgets
-- proxy-monitor development with a held-out target
-- method and optimization sweeps
-- full false-negative envelopes with clean utility
+- definition hashes and policy versions on grants
+- automatic invalidation on schema, scope, endpoint, or connector drift
+- OAuth entry-path provenance
+- run results bound to exact grant and capability identities
 
-Implementability score: **0.78**
+Implementability score: **0.88**
+
+### Measure communication sufficiency, selection, and use
+
+Summary: Distributed evidence can arrive while still failing the decision. The paper separates whether messages preserve sufficient information, select the relevant evidence, and influence the recipient correctly.
+
+Analysis: [Communication evidence needs sufficiency, selection, and use](2026-11-29/sovereignty.md#2-communication-evidence-needs-sufficiency-selection-and-use)
+
+Core source: [What Must LLM Agents Communicate?](https://arxiv.org/abs/2611.33318v1)
+
+Implementable now:
+- handoff evidence obligations
+- distinct delivery, selection, and use telemetry
+- query-first versus compact one-shot protocol tests
+- source-linked summary acceptance gates
+
+Implementability score: **0.68**
 
 ## Browse
 
-- [Daily synthesis](../roundups/2026-11-28.md)
-- [Dated Strategy analysis](2026-11-28/sovereignty.md)
+- [Daily synthesis](../roundups/2026-11-29.md)
+- [Dated Strategy analysis](2026-11-29/sovereignty.md)
 - [November 27 weekly synthesis](../roundups/2026-11-27.md)
-- [Untrusted data boundaries](untrusted-data-boundaries/untrusted-data-boundaries.md)
-- [Evaluation containment](evaluation-containment-control-plane/evaluation-containment-control-plane.md)
+- [Agent gateway governance](agent-gateway-governance/agent-gateway-governance.md)
+- [Evidence provenance control plane](evidence-provenance-control-plane/evidence-provenance-control-plane.md)

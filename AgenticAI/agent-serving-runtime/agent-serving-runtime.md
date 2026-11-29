@@ -218,3 +218,18 @@ Evidence caveat: the public repository is newly released, has no tagged release,
 Implementability score: 0.62
 
 Sources: [MASSys paper v1](https://arxiv.org/abs/2611.28671v1), [repository](https://github.com/MAS-Sys-Bench/MAS-Sys), [trace dataset](https://huggingface.co/datasets/MAS-Sys/MAS-Sys-Traces)
+
+## November 29, 2026 update: settle pending memory work on cancellation
+
+agentproto fixed a worker-close race that could strand an index request, retain a process-wide build lock, and make later memory queries time out empty.
+
+Practical lesson:
+- resolve or reject every worker request exactly once;
+- converge close, exit, timeout, and cancellation on one cleanup path;
+- release global locks under every terminal path;
+- test dispose during build and reconcile;
+- verify immediate rebuild and query recovery after cancellation.
+
+Implementability score: 0.92
+
+Source: [agentproto November 27 release](https://github.com/agentproto/ts/releases/tag/release%2F2026-11-27)

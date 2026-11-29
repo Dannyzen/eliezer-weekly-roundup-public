@@ -2,13 +2,13 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily scan: 2026-11-28
+## Latest daily scan: 2026-11-29
 
-Reliable agents need source-aware context and cost-aware orchestration. Today’s scan covers authority-aware workspace loading, attack-policy envelopes for monitor evaluation, cost-matched subagent delegation, and trainable swarm communication.
+The strongest weekend signals are protocol changes between model turns. Today’s scan covers deterministic multi-agent routing tests, browser observation deltas, cancellation-safe memory indexing, grant invalidation on capability drift, and evidence-preserving handoffs.
 
-- [Daily synthesis](roundups/2026-11-28.md)
-- [AgenticAI daily analysis](AgenticAI/2026-11-28/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-11-28/sovereignty.md)
+- [Daily synthesis](roundups/2026-11-29.md)
+- [AgenticAI daily analysis](AgenticAI/2026-11-29/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-11-29/sovereignty.md)
 - [Week ending 2026-11-27](roundups/2026-11-27.md)
 
 ## Browse by category

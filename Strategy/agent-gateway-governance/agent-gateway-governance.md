@@ -1436,3 +1436,18 @@ Evidence caveat: the paper uses controlled benchmarks and synthesized proxy quer
 Implementability score: 0.76
 
 Source: [Subverting Tool Arguments v1](https://arxiv.org/abs/2611.27041v1)
+
+## November 29, 2026 update: bind grants to exact capability definitions
+
+xagent v0.8.7 invalidates team-member MCP grants when definitions change and records the access path that initiated an OAuth flow. These are authority lifecycle controls, not bookkeeping details.
+
+Practical lesson:
+- bind grants to definition and policy hashes;
+- invalidate grants on schema, scope, endpoint, or connector drift;
+- preserve OAuth initiation path and resulting principal identity;
+- bind completed-run results to exact grant and capability versions;
+- test stale caches, alternate entry paths, and revoked membership.
+
+Implementability score: 0.88
+
+Source: [xagent v0.8.7](https://github.com/xorbitsai/xagent/releases/tag/v0.8.7)

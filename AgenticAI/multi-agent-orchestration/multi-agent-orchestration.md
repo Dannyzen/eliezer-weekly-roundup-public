@@ -441,3 +441,20 @@ Practical lesson:
 - preserve topology and message events for credit assignment.
 
 Implementability score: 0.70
+
+## November 29, 2026 update: isolate routing reliability
+
+CypherMAS turns communication into a deterministic subsystem test. Fixed graph topologies, known decoders, and known optimal routes separate message delivery and tool execution from domain reasoning.
+
+Practical lesson:
+- record source, destination, hop, request identity, and delivery receipt;
+- grade successful delivery and redundant calls separately;
+- test chain, star, bipartite, and ring topologies;
+- sweep graph diameter across model and harness versions;
+- retain end-to-end tasks only after the routing substrate passes.
+
+Artifact status: the public repository resolved and was inspected read-only.
+
+Implementability score: 0.84
+
+Sources: [CypherMAS v1](https://arxiv.org/abs/2611.33242v1), [repository](https://github.com/Andoree/CypherMAS)

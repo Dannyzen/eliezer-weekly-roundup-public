@@ -1,45 +1,62 @@
 # AgenticAI
 
-The latest daily scan is 2026-11-28. Its thesis is that multi-agent systems earn their complexity only when gains survive equal-cost controls and communication leaves measurable evidence.
+The latest daily scan is 2026-11-29. Its thesis is that reliability depends on explicit protocols between model turns: deterministic routing tests, delta browser observations, and cancellation-safe memory work.
 
 ## Latest findings
 
-### Cost-match parallel subagents before adopting them
+### Test routing separately from reasoning
 
-Summary: Random repository-construction tasks gained only about 1 to 5 hidden-test percentage points from subagents at 2.6 to 3.8 times the cost. Forced self-checking recovered much of the gain cheaply in one model setting.
+Summary: CypherMAS uses fixed graphs, encrypted messages, known decoders, and known optimal paths to isolate routing failures from reasoning failures. Successful systems still used redundant model calls, and reliability degraded with topology and diameter.
 
-Analysis: [Cost-match parallel subagents before adopting them](2026-11-28/reasoning.md#1-cost-match-parallel-subagents-before-adopting-them)
+Analysis: [Test routing separately from reasoning](2026-11-29/reasoning.md#1-test-routing-separately-from-reasoning)
 
-Core source: [Parallel subagents for coding](https://arxiv.org/abs/2611.33893v1)
-
-Implementable now:
-- equal-cost and equal-time orchestration bakeoffs
-- forced-self-check and fresh-session controls
-- decomposition and integration-burden classifiers
-- per-agent acceptance receipts
-
-Implementability score: **0.86**
-
-### Train communication, then measure it against compute
-
-Summary: Four agents sharing one small policy learned to pool private evidence while training success rose and token use fell. The current demonstration still needs generally solvable, compute-matched single-agent controls.
-
-Analysis: [Train communication, then measure it against compute](2026-11-28/reasoning.md#2-train-communication-then-measure-it-against-compute)
-
-Core sources: [Hugging Face swarm training](https://huggingface.co/blog/training-swarms), [s3](https://arxiv.org/abs/2611.08615v1), [TRL](https://github.com/huggingface/trl)
+Core source: [CypherMAS](https://arxiv.org/abs/2611.33242v1)
 
 Implementable now:
-- verifiable shared-information environments
-- shared team rewards and policy weights
-- message, token, and duplicate-work traces
-- matched-budget best-of-N baselines
+- deterministic routing fixtures with known shortest paths
+- message identities, hop traces, and delivery receipts
+- separate scores for delivery, redundancy, forgotten requests, and tool errors
+- topology and diameter regression matrices
 
-Implementability score: **0.45**
+Implementability score: **0.84**
+
+### Return observation deltas after browser actions
+
+Summary: AgentOS now returns compact browser snapshots and classifies action results as unchanged, changed, or new. This makes repeated observation proportional to page change while retaining full snapshot fallbacks.
+
+Analysis: [Return observation deltas after browser actions](2026-11-29/reasoning.md#2-return-observation-deltas-after-browser-actions)
+
+Core source: [AgentOS 2026.11.27.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.11.27.post1)
+
+Implementable now:
+- versioned compact page views
+- stable references scoped to a view version
+- delta responses with selector, depth, and full fallbacks
+- stale-reference and missed-mutation recovery tests
+
+Implementability score: **0.95**
+
+### Settle every pending request during memory cancellation
+
+Summary: agentproto fixed a worker-close race that could leave an index request unresolved, hold a process-wide build lock forever, and make later memory queries time out empty.
+
+Analysis: [Cancellation must settle every pending memory request](2026-11-29/reasoning.md#3-cancellation-must-settle-every-pending-memory-request)
+
+Core source: [agentproto November 27 release](https://github.com/agentproto/ts/releases/tag/release%2F2026-11-27)
+
+Implementable now:
+- exactly-once resolution or rejection for worker requests
+- one cleanup path for close, exit, timeout, and cancellation
+- cancellation-safe global locks
+- dispose-during-build and immediate-rebuild tests
+
+Implementability score: **0.92**
 
 ## Browse
 
-- [Daily synthesis](../roundups/2026-11-28.md)
-- [Dated AgenticAI analysis](2026-11-28/reasoning.md)
+- [Daily synthesis](../roundups/2026-11-29.md)
+- [Dated AgenticAI analysis](2026-11-29/reasoning.md)
 - [November 27 weekly synthesis](../roundups/2026-11-27.md)
 - [Multi-agent orchestration](multi-agent-orchestration/multi-agent-orchestration.md)
-- [Trajectory-aware evaluation](trajectory-aware-evaluation/trajectory-aware-evaluation.md)
+- [Context economy](context-economy/context-economy.md)
+- [Agent serving runtime](agent-serving-runtime/agent-serving-runtime.md)

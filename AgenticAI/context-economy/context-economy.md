@@ -605,3 +605,18 @@ The guardrail is shared control. Models varied widely in whether and when they c
 Implementability score: 0.76
 
 Sources: [Context management paper v1](https://arxiv.org/abs/2611.34147v1), [Mainplane](https://github.com/mainplane-ai/mainplane)
+
+## November 29, 2026 update: return browser action deltas
+
+AgentOS classifies browser action results as unchanged, changed, or new and returns only the changed lines when the page remains in the same view. Full snapshots remain an explicit fallback.
+
+Practical lesson:
+- cache a versioned compact view per browser session;
+- keep element references valid only for that view version;
+- return action deltas instead of repeating the full tree;
+- cap deltas on line boundaries and expose selector, depth, and full controls;
+- test missed mutations and stale-reference recovery.
+
+Implementability score: 0.95
+
+Source: [AgentOS 2026.11.27.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.11.27.post1)

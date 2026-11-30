@@ -534,3 +534,9 @@ Sources: [paper](https://arxiv.org/abs/2610.30571v1), [public data and analysis 
 Patch size is a weak release metric because useful tests and documentation can make a patch larger. Delta Residue Attribution provides a stronger gate: map each final patch block to its trajectory step, remove the block, rerun task tests, and classify the residue by artifact type. A coding-agent control plane should preserve step-to-diff provenance, test suspicious block removal, mutation-test new tests, and send reducible patches to review instead of equating size with risk.
 
 Source: [Coding-agent over-editing study v1](https://arxiv.org/abs/2611.34875v1)
+
+## 2026-11-30: gate clarification timing separately from question generation
+
+The Interactive Prompting Assistant splits cheap Wait, Track, Verify control from expensive requirement verification. This makes clarification timing a testable policy surface and avoids invoking a reasoning model on every token. For coding-agent intake, clarification answers should update the task contract before implementation starts.
+
+Source: https://arxiv.org/abs/2611.35585v1

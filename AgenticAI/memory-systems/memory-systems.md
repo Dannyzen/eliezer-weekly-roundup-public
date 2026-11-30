@@ -1455,3 +1455,9 @@ Evidence caveat: CompAct-Bench includes 25 internal workspace tasks. The memory 
 Implementability scores: 0.72 for continuation replay; 0.86 for provenance-bearing memory dosage tests
 
 Sources: [CompAct-Bench v1](https://arxiv.org/abs/2611.25673v1), [memory deployment lessons v1](https://arxiv.org/abs/2611.26361v1), [altk-evolve](https://github.com/AgentToolkit/altk-evolve)
+
+## 2026-11-30: retrieval is activity, downstream use is performance
+
+A matched comparison of Mem0, Hindsight, Acontext, and a stateless baseline produced 1,440 task observations across three models. Mem0 and Hindsight improved partial progress, but Pass@3 reached only 2.5%. Memory evaluations should therefore retain separate measures for writes, retrievals, answer overlap, marked use, subtask progression, and final completion.
+
+Source: https://arxiv.org/abs/2611.35997v1

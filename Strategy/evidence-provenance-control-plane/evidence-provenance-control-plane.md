@@ -411,3 +411,9 @@ The practical guardrail is role separation: acceptance compilation should be ind
 Implementability score: 0.74
 
 Sources: [Agent-as-a-Verifier v1](https://arxiv.org/abs/2611.34132v1), [General-Verifier](https://github.com/sunyxedu/General-Verifier)
+
+## 2026-11-30: agent context needs source-bound conformance receipts
+
+Path claims and dependency rules in AGENTS.md, CLAUDE.md, and related files are policy-bearing evidence. Check them against the repository tree and import graph, then bind the receipt to the context revision, source commit, checker version, and exact claims evaluated. Context can guide planning only within the validity window of that receipt.
+
+Source: https://arxiv.org/abs/2611.29916v1

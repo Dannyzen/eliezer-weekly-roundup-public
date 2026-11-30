@@ -2,13 +2,13 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily scan: 2026-11-29
+## Latest daily scan: 2026-11-30
 
-The strongest weekend signals are protocol changes between model turns. Today’s scan covers deterministic multi-agent routing tests, browser observation deltas, cancellation-safe memory indexing, grant invalidation on capability drift, and evidence-preserving handoffs.
+Today’s scan centers on typed mediation between model output and system truth: deterministic metamorphic tests, downstream-use memory metrics, gated requirement clarification, and source-bound conformance checks for agent context files.
 
-- [Daily synthesis](roundups/2026-11-29.md)
-- [AgenticAI daily analysis](AgenticAI/2026-11-29/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-11-29/sovereignty.md)
+- [Daily synthesis](roundups/2026-11-30.md)
+- [AgenticAI daily analysis](AgenticAI/2026-11-30/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-11-30/sovereignty.md)
 - [Week ending 2026-11-27](roundups/2026-11-27.md)
 
 ## Browse by category

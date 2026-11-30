@@ -1904,3 +1904,9 @@ The durable pattern is a failure compiler:
 Implementability score: 0.72
 
 Source: [Sports Agent v1](https://arxiv.org/abs/2611.33700v1)
+
+## 2026-11-30: compile model-proposed tests into deterministic verdicts
+
+AMoRE provides a concrete harness boundary: let a model explore and propose a typed metamorphic relation, then compile it into Playwright and evaluate paired source and follow-up runs without further model judgment. Track proposal, compilation, first-run completion, replay stability, observable comparisons, and promotion as separate states. A strict failure is a triage signal until a human promotion gate accepts the relation.
+
+Source: https://arxiv.org/abs/2611.37418v1

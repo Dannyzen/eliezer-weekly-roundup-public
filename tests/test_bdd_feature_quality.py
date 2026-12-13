@@ -70,11 +70,14 @@ def _scenario_bindings(path: Path) -> set[tuple[Path, str]]:
     module = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     constants: dict[str, str] = {}
     for node in module.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
-            if isinstance(node.value.value, str):
-                for target in node.targets:
-                    if isinstance(target, ast.Name):
-                        constants[target.id] = node.value.value
+        if (
+            isinstance(node, ast.Assign)
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    constants[target.id] = node.value.value
 
     bindings: set[tuple[Path, str]] = set()
     for node in ast.walk(module):

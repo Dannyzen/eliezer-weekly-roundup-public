@@ -1,0 +1,25 @@
+# shac configuration for eliezer-weekly-roundup. Checks live in shac.star and checks/*.star.
+min_shac_version: "0.1.67"
+allow_network: false
+ignore: "/flake.lock"
+ignore: "/uv.lock"
+ignore: "/*.mp3"
+ignore: "/roundups/*.mp3"
+vars: [
+    {
+        name: "automated_pr"
+        description: "Set to 'true' on automated dependency/bot branches (renovate/*, auto/*, dependabot/*) to forbid protected workflow, research roundup, governance, and policy edits."
+        default: "false"
+    },
+    {
+        name: "check_ruff"
+        description: "Set to 'true' when ruff is available on PATH to enforce Python formatting and lint rules via shac check / shac fmt."
+        default: "false"
+    }
+]
+passthrough_env: [
+    {
+        name: "NIX_STORE"
+        is_path: true
+    }
+]

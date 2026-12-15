@@ -1,0 +1,93 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "branchPrefix": "renovate/",
+  "timezone": "UTC",
+  "schedule": [
+    "before 4am"
+  ],
+  "nix": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "platformAutomerge": true,
+  "automerge": true,
+  "automergeType": "pr",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track upstream shac-project/shac commit SHA in flake.nix",
+      "managerFilePatterns": [
+        "/^flake\\.nix$/"
+      ],
+      "matchStrings": [
+        "url\\s*=\\s*\"github:shac-project/shac/(?<currentDigest>[0-9a-f]{40})\";"
+      ],
+      "depNameTemplate": "shac-project/shac",
+      "packageNameTemplate": "https://github.com/shac-project/shac.git",
+      "datasourceTemplate": "git-refs",
+      "currentValueTemplate": "main",
+      "versioningTemplate": "git"
+    },
+    {
+      "customType": "regex",
+      "description": "Track InnodataAgenticResearch/shac-mcp commit SHA in flake.nix",
+      "managerFilePatterns": [
+        "/^flake\\.nix$/"
+      ],
+      "matchStrings": [
+        "url\\s*=\\s*\"github:InnodataAgenticResearch/shac-mcp/(?<currentDigest>[0-9a-f]{40})\";"
+      ],
+      "depNameTemplate": "InnodataAgenticResearch/shac-mcp",
+      "packageNameTemplate": "https://github.com/InnodataAgenticResearch/shac-mcp.git",
+      "datasourceTemplate": "git-refs",
+      "currentValueTemplate": "main",
+      "versioningTemplate": "git"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Group lockstep Nix, shac, shac-mcp, and Python updates into one atomic PR",
+      "matchManagers": [
+        "nix",
+        "pep621",
+        "custom.regex"
+      ],
+      "groupName": "lockstep-toolchain-and-deps",
+      "automerge": true
+    },
+    {
+      "description": "Disable automated GitHub Actions workflow edits (protected by automated_pr_blast_radius)",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Require human review on major semver jumps",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    }
+  ],
+  "postUpgradeTasks": {
+    "commands": [
+      "bash scripts/renovate_post_upgrade.sh"
+    ],
+    "fileFilters": [
+      "flake.nix",
+      "flake.lock",
+      "nix/shac.nix",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "executionMode": "branch"
+  }
+}

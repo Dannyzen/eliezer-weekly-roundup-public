@@ -2,29 +2,76 @@ name: CI
 
 on:
   push:
+    branches: [master, main]
   pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Python & Hermetic Shac Secret/PII Gates
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
+        with:
+          enable-cache: true
 
-      - name: Set up Python
-        run: uv python install 3.11
+      - name: Set up Python & dependencies
+        run: |
+          uv python install 3.11
+          uv sync --frozen --dev
 
-      - name: Install dependencies
-        run: uv sync --dev
+      - name: Ruff lint, format, and pytest
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync pytest -q
 
-      - name: Lint
-        run: uv run ruff check .
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
-      - name: Format check
-        run: uv run ruff format --check .
+      - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
 
-      - name: Test
-        run: uv run pytest -q
+      - name: Run shac test, secret/PII/beads shac check, and runtime docs drift audit
+        run: |
+          SHAC_OUT="$(nix build .#shac --no-link --print-out-paths)"
+          SHAC_MCP_OUT="$(nix build .#shac-mcp --no-link --print-out-paths)"
+          "${SHAC_OUT}/bin/shac" test
+          nix develop -c "${SHAC_OUT}/bin/shac" check --all --var=check_ruff=true
+          printf '%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"shac_sync_docs","arguments":{"agents_file":"AGENTS.md","check_only":true}}}' \
+            | "${SHAC_MCP_OUT}/bin/shac-mcp" | python3 -c '
+          import json, sys
+          msgs = [json.loads(l) for l in sys.stdin if l.strip()]
+          res = msgs[-1]["result"]
+          payload = json.loads(res["content"][0]["text"])
+          assert not res.get("isError") and payload.get("ok"), payload
+          '
+
+      - name: Enforce automated-PR blast-radius policy on bot branches
+        if: >-
+          startsWith(github.head_ref, 'renovate/') ||
+          startsWith(github.head_ref, 'auto/') ||
+          startsWith(github.head_ref, 'dependabot/')
+        run: |
+          SHAC_OUT="$(nix build .#shac --no-link --print-out-paths)"
+          DIFF_BASE="origin/master"
+          if ! git rev-parse --verify origin/master >/dev/null 2>&1; then
+            DIFF_BASE="HEAD^1"
+          fi
+          "${SHAC_OUT}/bin/shac" check --diff-base="${DIFF_BASE}" --no-untracked --var=automated_pr=true

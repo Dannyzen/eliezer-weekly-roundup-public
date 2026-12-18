@@ -512,3 +512,28 @@ Evidence caveat: the guarantee excludes model weights, copies exported before de
 Implementability score: 0.58
 
 Sources: [LinEra paper v1](https://arxiv.org/abs/2611.18133v1), [MIT repository](https://github.com/yulliwasameur/linera)
+
+
+## December 3, 2026 update: correction authority follows dependency edges
+
+DUNE frames memory repair as incremental view maintenance. A source correction must propagate to every claim, answer, or plan derived from that source before retrieval resumes. Its reported update gains support the pattern, while mean graph-construction F1 of 56.16% for nodes and 37.38% for edges exposes the guardrail: lineage extraction needs constrained relation types, deterministic capture where possible, and review for high-impact dependencies.
+
+Practical rule: preserve old evidence for audit, mark its currentness explicitly, and recompute or invalidate downstream artifacts through recorded derivation edges.
+
+Source: [DUNE v1](https://arxiv.org/abs/2612.03740v1)
+
+## December 7, 2026 update: learned behavior needs enforced scope
+
+Learned skills, notes, summaries, and procedures can carry authority across contexts even when their content provenance is known. Bind each artifact to principal, role, purpose, consent, and lineage. Derived artifacts inherit the intersection of parent scopes. Filter by the authenticated policy key before relevance ranking, and allow scope widening only through an explicit principal grant.
+
+Implementability score: 0.84
+
+Source: [Learned Behavior as Ambient Authority v1](https://arxiv.org/abs/2612.07857v1)
+
+## December 11, 2026 update: preserve owner scope through collaborative memory
+
+RoMem separates owner-only raw records from bounded graph views and evidence-linked private, pairwise, and subteam insights. The reusable control pattern is to apply ownership and collaboration scope before relevance ranking, preserve explicit handoff and dependency edges, and require support, scope, and quality checks before derived insight promotion.
+
+Implementability score: 0.58. The architecture is concrete, while no maintained public implementation artifact was verified.
+
+Source: [RoMem v1](https://arxiv.org/abs/2612.17124v1)

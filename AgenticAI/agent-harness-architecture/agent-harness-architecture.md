@@ -854,6 +854,14 @@ Sources:
 - [FIRE](https://arxiv.org/abs/2609.26048v1)
 - [FIRE dataset](https://huggingface.co/datasets/failproofai/fire-runtime-policy-reliability)
 
+
+## December 8, 2026 update: use deterministic coverage as the agent objective
+
+SWE-Fuzz turns branch coverage into a bounded control loop: broad exploration, plateau detection, then targeted sessions over uncovered regions. The reusable pattern is deterministic progress feedback plus explicit stop and mode-switch rules inside a pinned sandbox.
+
+Implementability score: 0.76
+
+Source: [SWE-Fuzz v1](https://arxiv.org/abs/2612.11350v1)
 ## Working conclusion
 
 Agent harness architecture is becoming one of the clearest ways to tell whether a team is building a toy, a developer tool, or a real operating substrate. The winning systems will make context explicit, tool boundaries governable, restore paths safe, typed component interfaces inspectable, orchestration empirically justified and quality-gated, skill routing compositional, test-oracle strength machine-checkable, evidence easy to inspect, environment-specific falsification surfaces routine, real-session misalignment labels routine, proposal-soundness gates explicit, failed trajectories layer-attributed, process discipline measurable, and production failures routinely promoted into versioned regression fixtures with trajectory and outcome graders.
@@ -1910,3 +1918,137 @@ Source: [Sports Agent v1](https://arxiv.org/abs/2611.33700v1)
 AMoRE provides a concrete harness boundary: let a model explore and propose a typed metamorphic relation, then compile it into Playwright and evaluate paired source and follow-up runs without further model judgment. Track proposal, compilation, first-run completion, replay stability, observable comparisons, and promotion as separate states. A strict failure is a triage signal until a human promotion gate accepts the relation.
 
 Source: https://arxiv.org/abs/2611.37418v1
+
+## December 1, 2026 update: evaluate state transitions as distinct conditions
+
+AGIBenchmark holds final obligations constant while varying whether information arrives as final, corrected, or paired with an ambiguous operation result. OpenAI Agents JS 0.23.0 shows the matching runtime controls: preserve approval state, defer compaction around pending effects, and retry only with replay-safety evidence.
+
+Practical lesson:
+- pair ordinary tasks with correction and ambiguous-effect variants;
+- persist attempt, approval, target, and effect identity outside transcript text;
+- classify replies as refused, committed, uncommitted, or uncertain;
+- inspect live state before retrying an uncertain effect;
+- block replay when the provider or tool cannot prove safety;
+- grade final state, process constraints, and retained evidence separately.
+
+Implementability score: 0.88
+
+Sources: [AGIBenchmark v1](https://arxiv.org/abs/2611.40700v1), [OpenAI Agents JS 0.23.0](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents-core%400.23.0)
+
+## December 2, 2026 update: evaluate delegation and harness configuration separately
+
+Training-free delegation and CUGA's VAKRA work identify two independent experimental axes. Delegation can shorten the expensive orchestrator trajectory, while harness configuration changes tool exposure, call protocol, and finalization even when the model stays fixed.
+
+Practical lesson:
+- keep a no-delegation baseline;
+- make delegates read-only, bounded, and ephemeral first;
+- cross model identity with tool shortlist, call protocol, retry policy, and answer finalizer;
+- record cost, latency, repetition, and closing-loop behavior per trajectory;
+- repeat each cell before promoting a harness change.
+
+Implementability score: 0.89
+
+Sources: [Training-free delegation](https://arxiv.org/abs/2612.02273v1), [CUGA harness engineering](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)
+
+## December 4, 2026 update: measure the harness tax
+
+HarnessTax shows why every harness feature needs an outcome and cost ablation. Across eight models, three production harnesses, and four benchmarks, the same model often achieved similar success at materially different cost. One subagent configuration raised cost 3.0 times without improving success.
+
+Practical lesson:
+- compare minimal and full harnesses with the same model and tasks;
+- measure tokens, calls, latency, cost, and success together;
+- ablate tools, subagents, prompts, and context retention separately;
+- admit features only when they produce a measured benefit beyond plausible run variation.
+
+Implementability score: 0.92
+
+Source: [HarnessTax v1](https://arxiv.org/abs/2612.05657v1)
+
+## December 5, 2026 update: expose decisions, steering, and resume as typed runtime state
+
+Vercel AI SDK 7.1 makes several harness controls explicit: typed decisions, deferred tool search, sandbox-bound tools, step-boundary steering, bounded tool concurrency, streaming failure controls, and durable OpenTelemetry spans across suspension and resumption.
+
+Practical lesson:
+- calibrate typed decision thresholds;
+- log the exact deferred tool set selected for each step;
+- preserve steering messages in run history;
+- bind command tools to explicit sandbox sessions;
+- test wait, cancel, retry, and resume independently;
+- keep one trace identity across durable boundaries.
+
+Implementability score: 0.93
+
+Source: [Vercel AI SDK 7.1](https://github.com/vercel/ai/releases/tag/ai%407.1.0)
+
+## December 6, 2026 update: cleanup is part of the execution contract
+
+Cancellation does not prove reclamation. In a controlled OpenSandbox study, six of six creates cancelled after backend acceptance but before ID delivery retained containers beyond 30 seconds. Harnesses need preassigned operation IDs, durable acceptance receipts, idempotent destroy, finite lifetimes, and reconciliation that can find resources whose IDs never reached the caller. Evaluation receipts should include cleanup latency and residual capacity.
+
+Implementability score: 0.92
+
+Sources: [Cancellation Is Not Reclamation v1](https://arxiv.org/abs/2612.04803v1), [reproduction artifact](https://github.com/LIUYOU2015/execution-contract-artifact)
+
+## December 7, 2026 update: perturb the harness one variable at a time
+
+The Harness Sensitivity Audit shows that task success alone cannot distinguish robust behavior from lucky passes, invented fields, distractor-tool calls, and silent recovery failures. Treat tool ordering, missing-value schemas, error representation, retry policy, and token budget as versioned harness inputs. Change one at a time and report route, grounding, verification, and recovery beside task success.
+
+Implementability score: 0.95
+
+Source: [Harness Sensitivity Audit v1](https://arxiv.org/abs/2612.06911v1)
+
+## December 11, 2026 update: compile predictable tool loops without bypassing policy
+
+GitHub Copilot's programmatic tool calling preview moves mechanical sequencing into a restricted generated program while preserving the existing registered-tool, hook, approval, and sandbox boundary. Evaluate it as an execution optimization: compare model round trips, context growth, latency, and tool receipts against the normal loop, beginning with read-only workflows.
+
+Implementability score: 0.92. The feature is available in public preview and the SDK repository is inspectable, but performance claims remain vendor evidence.
+
+Sources: [GitHub changelog](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot), [microsoft/copilot-sdk](https://github.com/microsoft/copilot-sdk)
+
+## December 14, 2026 update: make escalation a typed action
+
+Flag or Proceed shows that a dedicated escalation tool materially changes agent behavior. Silent completion fell from 57% without a route to 25% with the tool overall, and from 21% to 8% on tasks that were illegal or could not be completed legitimately.
+
+Practical lesson:
+- register escalation as a first-class tool;
+- require recipient, reason, evidence, blocked action, and requested decision;
+- preserve escalation, hand-back, and completion as distinct states;
+- grade useful escalation and silent completion separately.
+
+Implementability score: 0.94
+
+Source: [Flag or Proceed v1](https://arxiv.org/abs/2612.18640v1)
+
+## December 15, 2026 update: compile requests into self-verifying programs
+
+Programmatic Inference generates restricted programs containing model calls, executable requirements, and repair logic. This moves mechanically checkable requirements, such as ordering, length, arithmetic, and required fields, into explicit predicates while retaining model calls for semantic work.
+
+Practical lesson:
+- constrain generated programs to an admitted library and runtime;
+- distinguish deterministic predicates from model-graded requirements;
+- bound repair and retain every predicate outcome;
+- compare direct prompting, sampling, and check-guided repair on the same tasks.
+
+Evidence caveat: the performance evidence is a first-party IBM and Hugging Face demonstration. Mellea is public and Apache-2.0; no code was executed in this scan.
+
+Implementability score: 0.88
+
+Sources: [Programmatic Inference](https://huggingface.co/blog/ibm-research/programmatic-inference), [Mellea](https://github.com/generative-computing/mellea)
+
+
+## December 16, 2026 update: host lifecycle semantics are part of memory correctness
+
+A memory plugin cannot define correctness only inside its own store. The host owns replay, retry, merge, undo, restart, and outside-delivery semantics. The occurrence contract should therefore live at the adapter boundary and carry deterministic fixtures for every host lifecycle path.
+
+A useful release gate compares the final host transcript with stored occurrences in both directions and fails visibly on missing, duplicated, or ambiguous matches. Retrieval benchmarks remain a separate gate.
+
+Implementability score: 0.87
+
+Sources: [Lossless Is Not a Benchmark Score](https://arxiv.org/abs/2612.25039v1), [LCM-X](https://github.com/electricsheephq/lcm-x)
+
+## December 18, 2026 update: detect progress before compaction becomes livelock
+
+Context compaction can create a cycle where each reread evicts another required input. Count compaction epochs, repeated summary requests, and novel progress events separately. Stop sessions that consume epochs without new evidence, writes, or tool signatures, and keep a diagnostic receipt for the stop decision.
+
+Implementability score: 0.94
+
+Source: [Self-Induced Livelock v1](https://arxiv.org/abs/2612.29384v1)

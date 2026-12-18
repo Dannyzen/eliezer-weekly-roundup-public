@@ -1,62 +1,62 @@
 # AgenticAI
 
-The latest daily scan is 2026-11-30. Its thesis is that model outputs become dependable only after deterministic compilation, downstream-use measurement, and explicit control policies.
+The 2026-12-18 scan treats runtime stability as an explicit contract at three layers: harness progress, browser delivery, and inference admission.
 
-## Latest findings
+## Latest daily findings
 
-### Compile agent proposals into deterministic metamorphic tests
+### Stop self-induced harness livelock with progress events
 
-Summary: AMoRE lets a model discover candidate relations, then compiles and grades paired Playwright runs without further model calls. It compiled 63 of 100 attempts across five commercial sites, with 48 completing an initial paired run.
+Summary: context compaction can repeatedly evict one required input after another even when a deterministic worker reads the right files. Detect progress directly and stop sessions that consume compaction epochs without producing it.
 
-Analysis: [Compile agent proposals into deterministic metamorphic tests](2026-11-30/reasoning.md#1-compile-agent-proposals-into-deterministic-metamorphic-tests)
+Analysis: [Stop self-induced harness livelock](2026-12-18/reasoning.md#1-stop-self-induced-harness-livelock-with-progress-events)
 
-Core source: [AMoRE](https://arxiv.org/abs/2611.37418v1)
+Core source: [Self-Induced Livelock v1](https://arxiv.org/abs/2612.29384v1)
 
-Implementable now:
-- typed metamorphic-relation schemas
-- Playwright source and follow-up executions
-- deterministic observable comparators
-- human promotion gates for generated relations
+Explore now:
+- typed progress events
+- compaction-epoch counters
+- repeated tool-signature detection
+- loop-stop receipts and productive-retry controls
 
-Implementability score: **0.90**
+Implementability score: **0.94**
 
-### Evaluate memory by downstream use, not retrieval volume
+### Grade browser tools on delivered content
 
-Summary: Across 1,440 task observations, Mem0 and Hindsight improved partial progress, while Pass@3 reached only 2.5%. Retrieval counts are activity metrics, not outcome metrics.
+Summary: HTTP success does not prove usable evidence delivery. Use task-specific contracts for required text, records, links, and files across the sites an agent actually depends on.
 
-Analysis: [Evaluate memory by downstream use, not retrieval volume](2026-11-30/reasoning.md#2-evaluate-memory-by-downstream-use-not-retrieval-volume)
+Analysis: [Grade browser tools on delivered content](2026-12-18/reasoning.md#2-grade-browser-tools-on-delivered-content-not-http-success)
 
-Core source: [Memory Matters, but Retrieval Is Not Enough](https://arxiv.org/abs/2611.35997v1)
+Core sources: [LexBench-Web-Fetch v1](https://arxiv.org/abs/2612.28703v1), [Webstone](https://github.com/lexmount/webstone), [dataset](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch)
 
-Implementable now:
-- matched stateless and memory-backed fixtures
-- dependent-task progression metrics
-- answer-overlap and marked-use telemetry
-- model-by-memory interaction analysis
+Explore now:
+- Webstone v0.12.0
+- versioned LexBench-Web-Fetch tasks
+- private browser acceptance suites
+- outcome, latency, and cost receipts
 
-Implementability score: **0.82**
+Implementability score: **0.95**
 
-### Separate when to clarify from what to ask
+### Admit agent sessions below the all-miss capacity boundary
 
-Summary: A lightweight Wait, Track, Verify controller decides when an expensive model should inspect an evolving requirement. Within-turn clarification improved blocker response by 4.5 to 13.0 percentage points in the simulated-author study.
+Summary: cached throughput is fragile under surge load. Calibrate all-miss throughput, measure active sessions and prefix hits, then cap, pause, park, or shed before cache collapse.
 
-Analysis: [Separate when to clarify from what to ask](2026-11-30/reasoning.md#3-separate-when-to-clarify-from-what-to-ask)
+Analysis: [Put agent-serving admission below the all-miss boundary](2026-12-18/reasoning.md#3-put-agent-serving-admission-below-the-all-miss-boundary)
 
-Core source: [Interactive Prompting Assistant](https://arxiv.org/abs/2611.35585v1)
+Core source: [Prefix-Cache Thrashing v1](https://arxiv.org/abs/2612.29390v1)
 
-Implementable now:
-- evidence thresholds for clarification
-- cheap stateful controllers
-- source-linked questions
-- separate timing and question-quality evaluation
+Explore now:
+- SGLang and vLLM all-miss calibration
+- prefix-hit and uncached-prefill telemetry
+- per-replica session caps
+- surge and recovery tests
 
-Implementability score: **0.72**
+Implementability score: **0.76**
 
 ## Browse
 
-- [Daily synthesis](../roundups/2026-11-30.md)
-- [Dated AgenticAI analysis](2026-11-30/reasoning.md)
-- [November 27 weekly synthesis](../roundups/2026-11-27.md)
+- [Daily roundup](../roundups/2026-12-18.md)
+- [Dated AgenticAI analysis](2026-12-18/reasoning.md)
+- [Latest weekly synthesis](../roundups/2026-12-04.md)
 - [Agent harness architecture](agent-harness-architecture/agent-harness-architecture.md)
-- [Memory systems](memory-systems/memory-systems.md)
-- [Coding-agent control plane](coding-agent-control-plane/coding-agent-control-plane.md)
+- [Trajectory-aware evaluation](trajectory-aware-evaluation/trajectory-aware-evaluation.md)
+- [Agent serving runtime](agent-serving-runtime/agent-serving-runtime.md)

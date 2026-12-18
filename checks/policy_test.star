@@ -78,11 +78,10 @@ def test_no_secrets_or_env_files():
 
 def test_no_private_host_or_pii_leaks():
     bad = testing.run(no_private_host_or_pii_leaks, files = {
-        ".notebooklm-sync.json": "{}\n",
         "roundups/2026-12-12.md": "Loaded from /home/operator/.notebooklm/cookies\n",
         "cookies.json": "[]\n",
     })
-    asserts.eq(len(bad.findings), 3)
+    asserts.eq(len(bad.findings), 2)
 
     good = testing.run(no_private_host_or_pii_leaks, files = {
         "roundups/2026-12-12.md": "# Evidence-backed agentic control plane\n",

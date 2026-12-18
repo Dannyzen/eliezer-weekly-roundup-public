@@ -1261,3 +1261,43 @@ Evidence caveat: one agent and eight self-written skills drive the live evaluati
 Implementability score: 0.52
 
 Source: [SkillCFI v1](https://arxiv.org/abs/2611.24185v1)
+
+## December 2, 2026 update: test metadata before procedure execution
+
+Embodied skill selectors averaged 43% correct selection while the correct skill remained linearly decodable from hidden state for 64% to 86% of tasks. Removing impossible candidates improved accuracy by 13 to 24 points, and name swaps showed that names can dominate descriptions.
+
+Practical lesson:
+- grade task understanding, candidate retrieval, metadata interpretation, procedure execution, and outcome separately;
+- test names and descriptions as routing interfaces;
+- prune impossible candidates before loading procedures;
+- retain considered, selected, loaded, and rejected skill receipts;
+- rerun routing tests whenever a model or skill catalog changes.
+
+Implementability score: 0.79
+
+Source: [From Internal Evidence to Behavioral Commitment in Embodied Skill Selection](https://arxiv.org/abs/2612.00018v1)
+
+## December 13, 2026 update: package capability before orchestration
+
+Portable Units of Knowledge separates domain procedures, tools, and evidence from general planning. Four scientific multi-agent systems were reduced to MCP capability packages used by one coding agent, with prompts and experiment outputs retained in a public repository.
+
+Practical lesson:
+- extract domain knowledge from coordination code;
+- package it behind narrow MCP or skill interfaces;
+- retain source versions, exact prompts, and output comparisons;
+- test the same package under more than one harness;
+- keep credentials, grants, and effect policy outside the package.
+
+Evidence caveat: complex approvals, durable waits, and concurrent effects can still require explicit orchestration.
+
+Implementability score: 0.74
+
+Sources: [Portable Units of Knowledge v1](https://arxiv.org/abs/2612.15769v1), [repository](https://github.com/CFN-softbio/PUK)
+
+## December 17, 2026 update: grade scope, not only skill use
+
+A skill library can route correctly and change behavior while leaving task resolution flat. The practical admission gate has three fields: routing evidence, procedural adherence, and requirement-to-check coverage. Promotion should fail when any acceptance criterion lacks a corresponding executed check.
+
+Source: [When Skill Libraries Help Coding Agents v1](https://arxiv.org/abs/2612.26833v1)
+
+Implementability score: 0.86

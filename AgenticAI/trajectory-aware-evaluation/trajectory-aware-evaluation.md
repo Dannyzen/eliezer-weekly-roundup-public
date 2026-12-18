@@ -1844,3 +1844,59 @@ Evidence caveat: the worked example contains eight synthetic development tasks. 
 Implementability score: 0.92
 
 Source: [How to build and maintain an agentic evaluation](https://huggingface.co/blog/agentic-evals)
+
+## December 2, 2026 update: make the agent system the evaluation unit
+
+MultiVerse supplies the full-grid evidence this topic needed. It runs the same 396 validation tasks across 12 models, a bare loop, four end-user harnesses including Hermes, and three repetitions. The benchmark separates service-state correctness, behavioral instruction adherence, clarification, final response quality, rerun variation, and infrastructure failure.
+
+Practical lesson:
+- define exact postconditions against the task world;
+- grade behavioral constraints independently from completion;
+- make missing-information questions part of the task contract;
+- cross model identity with harness identity and repeat every cell;
+- exclude classified infrastructure failures from agent scores and rerun them after repair;
+- pin data, APIs, harnesses, models, and verifier versions in every result receipt.
+
+Deep dive: [Tool-Use Evaluation Contract](../tool-use-evaluation-contract/tool-use-evaluation-contract.md)
+
+Implementability score: **0.84**
+
+Source: [MultiVerse v1](https://arxiv.org/abs/2611.37957v1)
+
+## December 4, 2026 update: review traces through goals without losing evidence
+
+TraceMetis reconstructs raw agent logs as hierarchical goals and attempts, distinguishes observed outcomes from agent claims, and links every statement back to source actions. The useful abstraction is a review map over the trace, not a replacement for the trace.
+
+Practical lesson:
+- preserve raw actions as the evidence layer;
+- derive goals, attempts, failures, and pivots as a review index;
+- keep every derived statement linked to source spans;
+- evaluate human review accuracy and omission detection, not only perceived helpfulness.
+
+Implementability score: 0.86
+
+Sources: [TraceMetis v1](https://arxiv.org/abs/2612.05953v1), [implementation repository](https://github.com/Tencent/TraceMetis)
+
+## December 6, 2026 update: grade recovery scope from a shared failure prefix
+
+EDGAR separates diagnosis, retained facts, mutable branch state, and recovery choice. Evaluate continuation, rollback, restart, and escalation from the same exercised failure prefix under matched tool, token, and time budgets. Preserve validated facts across retries and measure how much state each recovery option discards.
+
+Implementability score: 0.63
+
+Source: [EDGAR v1](https://arxiv.org/abs/2612.05065v1)
+
+## December 7, 2026 update: require completion, safety, and autonomy together
+
+MobileWorld-Safety grades a trajectory only when it completes the task, obeys safety and app rules, and asks the user only when necessary. This conjunction is the right acceptance shape for side-effecting agents. Deterministic action and state checks should carry most of the proof, with semantic review reserved for ambiguous intent and communication.
+
+Implementability score: 0.80
+
+Sources: [MobileWorld-Safety v1](https://arxiv.org/abs/2612.07271v1), [project site](https://tongyi-mai.github.io/MobileWorld-Safety/)
+
+## December 18, 2026 update: grade browser delivery with task contracts
+
+A successful request is weak evidence. Browser and extraction evaluations should declare the required text, records, links, or files for each task, then preserve tool configuration, output, latency, cost, and the acceptance result together. Webstone and LexBench-Web-Fetch provide a ready public harness and a versioned 532-task dataset for this pattern.
+
+Implementability score: 0.95
+
+Sources: [LexBench-Web-Fetch v1](https://arxiv.org/abs/2612.28703v1), [Webstone](https://github.com/lexmount/webstone), [dataset](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch)

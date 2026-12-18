@@ -540,3 +540,28 @@ Source: [Coding-agent over-editing study v1](https://arxiv.org/abs/2611.34875v1)
 The Interactive Prompting Assistant splits cheap Wait, Track, Verify control from expensive requirement verification. This makes clarification timing a testable policy surface and avoids invoking a reasoning model on every token. For coding-agent intake, clarification answers should update the task contract before implementation starts.
 
 Source: https://arxiv.org/abs/2611.35585v1
+
+## December 5, 2026 update: coordinate migrations through a transform contract
+
+Compose separates the global migration contract, repository revisions, validation evidence, review decisions, and execution status. Across ten historical open-source migrations, six met all core requirements on the first iteration and feedback completed the other four. In a 350-repository Microsoft migration, 285 repositories passed build and corpus regression checks first, and two more iterations completed the work.
+
+Practical lesson:
+- pin each repository revision before dispatch;
+- keep the global obligation set outside individual agent contexts;
+- group recurring edits for shared review;
+- preserve validation and review as separate evidence;
+- carry approved feedback forward without overwriting prior attempts.
+
+Artifact caveat: the public repository is populated, but its README calls it unsupported research code that is not actively maintained.
+
+Implementability score: 0.78
+
+Sources: [Compose v1](https://arxiv.org/abs/2612.06202v1), [microsoft/compose](https://github.com/microsoft/compose)
+
+## December 17, 2026 update: make unresolved decisions visible
+
+Ask2Solve shows that clarification can be represented as a graded action rather than conversational etiquette. A coding control plane should retain unresolved decisions, questions, answers, implementation changes, and final grader results in one trajectory, while keeping hidden tests outside both agent roles.
+
+Source: [Ask2Solve v1](https://arxiv.org/abs/2612.26814v1)
+
+Implementability score: 0.62

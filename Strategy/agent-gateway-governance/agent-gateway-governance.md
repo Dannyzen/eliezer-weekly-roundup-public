@@ -1451,3 +1451,78 @@ Practical lesson:
 Implementability score: 0.88
 
 Source: [xagent v0.8.7](https://github.com/xorbitsai/xagent/releases/tag/v0.8.7)
+
+## December 1, 2026 update: separate client admission from effect authority
+
+iMCP 1.9.0 replaces self-reported client naming with verified signing identity for eligible local stdio clients. Its service-level mutation switches and selected-root policy show the next boundary: an admitted client should receive only the capability catalog allowed for that service and object scope.
+
+Practical lesson:
+- verify client or workload identity before admission;
+- compute the tool catalog from current policy, not cached discovery alone;
+- separate read capabilities from effect capabilities;
+- bind every mutation to current service, object, and version scope;
+- preserve explicit per-invocation approval where user intent matters;
+- test same-user launcher abuse and stale policy caches.
+
+Implementability score: 0.86
+
+Source: [iMCP 1.9.0](https://github.com/mattt/iMCP/releases/tag/1.9.0)
+
+## December 5, 2026 update: authorize backend projection, not only request arguments
+
+OverReach shows that a gateway can permit a tool and target while the backend returns or changes related objects outside the grant. Request policy cannot close this gap when it lacks the backend relation state and the server acts under a broader principal.
+
+Practical lesson:
+- use the narrowest backend principal available;
+- preflight related-object expansion when possible;
+- compare returned and changed object identities with the grant;
+- retain benign and violating witness pairs with identical arguments;
+- record grant, principal, relation state, and touched objects together.
+
+Evidence caveat: the artifact is extensive and public, but the paper is a single-author preprint and needs independent replication.
+
+Implementability score: 0.82
+
+Sources: [OverReach v1](https://arxiv.org/abs/2612.04826v1), [public artifact](https://github.com/lamnguyentt92/overreach-conf)
+
+## December 8, 2026 update: preserve failure identity across conversion chains
+
+A tool failure can retain human-readable error text while losing the status consumed by provider requests, retry budgets, and termination policy. Gateway tests must cross every serializer and inspect outgoing protocol state and internal counters, with contract evidence separating defects from intentional policy.
+
+Implementability score: 0.96
+
+Sources: [When Failures Are Treated as Successes v1](https://arxiv.org/abs/2612.10809v1), [reproducible artifact](https://github.com/chuzhitairan/failure-identity-preservation)
+
+## December 14, 2026 update: recognize the complete turn before authorization
+
+CallDiff shows that parser recovery can drop malformed or undeclared calls before a whole-turn policy sees them. Authorization must start from raw model bytes and a total canonical recognizer, not from a partially filtered call list.
+
+Practical lesson:
+- retain a digest of raw model output before filtering;
+- parse the complete turn once;
+- reject unknown declarations, malformed blocks, duplicate keys, and stream divergence;
+- authorize only the canonical full call set;
+- bind raw digest, parsed calls, policy decision, and effects in one receipt.
+
+Evidence caveat: the paper is a single-author preprint centered on specific parser versions and still needs independent replication.
+
+Implementability score: 0.72
+
+Source: [CallDiff v1](https://arxiv.org/abs/2612.17987v1)
+
+
+## December 16, 2026 update: compile tool closure before granting visibility
+
+ClosurePlan reframes tool selection as a gateway admission problem. A model should receive only a prerequisite-complete, token-budgeted action set, with lower-risk effect-equivalent operations preferred over destructive siblings.
+
+Practical controls:
+- register typed preconditions, outputs, effects, and risk classes;
+- close over authentication and setup dependencies before model exposure;
+- withhold unresolved action sets instead of relying on model improvisation;
+- evaluate task completion and risky-tool exposure together.
+
+The paper reports no missing prerequisites in admitted sets, 7.4-8.2% lower high-risk exposure than matched greedy closure, and prompt-injection exposure reduced from 63.2% to 29.2%. No public implementation artifact was confirmed.
+
+Implementability score: 0.69
+
+Source: [ClosurePlan](https://arxiv.org/abs/2612.24421v1)

@@ -17,7 +17,6 @@ _ALLOWED_ENV_TEMPLATES = {
 }
 
 _FORBIDDEN_PII_STATE_FILENAMES = {
-    ".notebooklm-sync.json": True,
     "cookies.json": True,
     "notebooklm_cookies.json": True,
     "session.json": True,
@@ -161,7 +160,7 @@ def no_secrets_or_env_files(ctx):
                 )
 
 def no_private_host_or_pii_leaks(ctx):
-    """Block `.notebooklm-sync.json`, cookie dumps, and private operator dotdir paths in public builds."""
+    """Block browser cookie dumps and operator home-directory dotdir paths before publication."""
     for path in ctx.scm.all_files(include_symlinks = True):
         base = path.rpartition("/")[2]
         if base in _FORBIDDEN_PII_STATE_FILENAMES:

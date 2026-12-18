@@ -264,3 +264,20 @@ Artifact status: the MIT-licensed repository and v1.0.0 release were inspected r
 Implementability score: 0.93
 
 Sources: [release](https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0), [overview](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## December 2, 2026 update: own the training environment as well as the weights
+
+DR Tulu 2 packages a 4B research model with local search datastores, an evaluation client, training recipes, tests, and the DR-Anything environment builder. The durable sovereignty pattern is an owned corpus, index, question set, grader, rollout service, and live-transfer suite.
+
+Practical lesson:
+- build bounded local research environments from licensed corpora;
+- freeze questions, grading criteria, and index identities;
+- separate environment-generation quality from model quality;
+- test simulated-to-live transfer on held-out queries;
+- retain provenance and license manifests for every corpus.
+
+Evidence caveat: the reported 49.3 ten-benchmark average and no observed sim-to-real gap are Ai2-authored results. Full RL reproduction requires substantial distributed compute, while the local search and evaluation pattern is accessible now.
+
+Implementability score: 0.62
+
+Sources: [DR Tulu 2 release](https://huggingface.co/blog/allenai/dr-tulu2), [repository](https://github.com/allenai/dr-tulu2)

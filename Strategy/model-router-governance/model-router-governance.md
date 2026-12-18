@@ -434,3 +434,19 @@ Sources: [RACE paper v1](https://arxiv.org/abs/2610.12061v1), [currently empty r
 Routeability Before Routing shows that oracle headroom is insufficient. A governed router should first measure single-best versus virtual-best headroom, tied-best sets, regret, gap closure, selector stability, and simple budget-matched baselines on frozen prompt identities. Promote routing only for workload slices whose gain survives portfolio and predictor changes, with a deterministic single-model fallback.
 
 Source: [Routeability Before Routing v1](https://arxiv.org/abs/2611.34825v1)
+
+## December 8, 2026 update: route on net repair under budget
+
+LoTIS separates uncertainty from intervention value by measuring repair of base errors, damage to base-correct actions, and strong-model token cost. Start with explicit transition labels and auditable thresholds, then shadow the policy by tool family before online authority.
+
+Implementability score: 0.86
+
+Sources: [Beyond Error Detection v1](https://arxiv.org/abs/2612.11599v1), [LoTIS code](https://github.com/turainXW/LoTIS)
+
+## December 11, 2026 update: search complete role assignments on a quality-cost frontier
+
+AgentOpt v0.2 treats routing configuration as a search over complete model assignments rather than independent per-role choices. Freeze the workflow, measure quality and deployment cost for full assignments, maintain a non-dominated frontier, and keep the final operating-point choice human-owned. Runtime routing still needs fallback, drift, and authority controls.
+
+Implementability score: 0.72. The search methodology is reproducible, but no exact public package artifact was verified from the primary source.
+
+Source: [AgentOpt v0.2 v1](https://arxiv.org/abs/2612.17228v1)

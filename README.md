@@ -2,24 +2,24 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily scan: 2026-11-30
+## Latest daily scan: 2026-12-18
 
-Today’s scan centers on typed mediation between model output and system truth: deterministic metamorphic tests, downstream-use memory metrics, gated requirement clarification, and source-bound conformance checks for agent context files.
+Today's strongest signal is explicit runtime stability: detect harness progress, verify browser delivery, admit sessions below all-miss serving capacity, and bind side effects to consumable authorization.
 
-- [Daily synthesis](roundups/2026-11-30.md)
-- [AgenticAI daily analysis](AgenticAI/2026-11-30/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-11-30/sovereignty.md)
-- [Week ending 2026-11-27](roundups/2026-11-27.md)
+- [Daily roundup](roundups/2026-12-18.md)
+- [AgenticAI daily analysis](AgenticAI/2026-12-18/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-12-18/sovereignty.md)
+- [Latest weekly synthesis](roundups/2026-12-04.md)
 
 ## Browse by category
 
 ### [AgenticAI](AgenticAI/README.md)
 
-Implementation patterns for model and harness evaluation, context and memory, durable waits, recovery, coding agents, and trajectory evidence.
+Implementation patterns for harness evaluation, context and memory, durable state, recovery, orchestration, and trajectory evidence.
 
 ### [Strategy](Strategy/README.md)
 
-Control-plane patterns for authority, effect mediation, evidence certificates, routing governance, identity, and sovereign operation.
+Control-plane patterns for source authority, effect mediation, scoped grants, deterministic policy, evidence provenance, and sovereign infrastructure.
 
 ## Implementability scores
 

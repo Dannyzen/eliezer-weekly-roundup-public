@@ -849,6 +849,14 @@ Source:
 HoMe treats memory behavior as a harness spanning construction, maintenance, retrieval, and answer generation. The reusable control pattern is to label where evidence disappeared, preserve session-level state diffs, aggregate recurring mechanisms across failures, reject broken candidates with smoke tests, and price task score against evaluation and query-token cost. This turns memory optimization from prompt tuning into bounded system diagnosis.
 
 Sources: [HoMe v1](https://arxiv.org/abs/2611.34624v1), [ReMe](https://github.com/agentscope-ai/ReMe)
+
+## December 8, 2026 update: validate memory against environment drift
+
+WebArena-Drift shows that a retrieved procedure can remain relevant while becoming false about the current interface or workflow. Memory maintenance needs environment version, source-task lineage, a memory-free utility baseline, and selective replay after implicated failures.
+
+Implementability score: 0.82
+
+Source: [When Knowledge Goes Stale v1](https://arxiv.org/abs/2612.11614v1)
 ## Working conclusion
 
 The next generation of agents will be differentiated less by how eloquently they speak and more by how faithfully and safely they remember. The winning systems will preserve evidence, route memory writes explicitly, retrieve context adaptively, abstain when memory is unsafe, validate high-value writes, make retention and pruning decisions replayable, query local graphs when code structure matters, promote only the right lessons into durable guidance, attach enough context for updates and temporal reasoning, choose abstraction levels that transfer across tasks, keep the most sensitive memory close to the user and under policy control, run durable memory through a governed database-backed state core, separate evaluation memory from user-facing memory, measure whether memories remain usable under scale, budgets, and writeback review, expose operation-level provenance, make reasoning history diffable, test belief-state stay/update/isolate decisions, gate retrieval by policy, resolve contradictions with bitemporal evidence, evaluate memory against heterogeneous evolving source streams, and defend memory write/read paths against poisoning so failures can be traced instead of guessed.
@@ -1461,3 +1469,68 @@ Sources: [CompAct-Bench v1](https://arxiv.org/abs/2611.25673v1), [memory deploym
 A matched comparison of Mem0, Hindsight, Acontext, and a stateless baseline produced 1,440 task observations across three models. Mem0 and Hindsight improved partial progress, but Pass@3 reached only 2.5%. Memory evaluations should therefore retain separate measures for writes, retrievals, answer overlap, marked use, subtask progression, and final completion.
 
 Source: https://arxiv.org/abs/2611.35997v1
+
+## December 5, 2026 update: make ingestion deterministic before abstraction
+
+LongMemOS separates append-only, model-free writes from retrieval and optional asynchronous consolidation. The reusable pattern is canonical raw events with monotonic sequence numbers, hashes, explicit supersession, and scope filtering. Embeddings, summaries, and graphs remain rebuildable views.
+
+The public audit kit covers 10,957 item evaluations and UAMP v0.2 exposes an OpenAPI contract. Treat those artifacts as qualification inputs, not independent reproduction of the production engine or headline scores.
+
+Implementability score: 0.64
+
+Sources: [LongMemOS v1](https://arxiv.org/abs/2612.04831v1), [audit kit](https://github.com/LongmemOS/longmemos-benchmarks), [UAMP v0.2](https://github.com/LongmemOS/uamp-spec)
+
+## December 7, 2026 update: memory control follows lineage
+
+CoMem demonstrates that source-record edits do not govern copies embedded in summaries, plans, or task outputs. A durable memory layer needs lineage-linked derived artifacts, propagated delete, invalidate, supersede, and isolate events, and diagnostic probes that do not write back into the state under test.
+
+Implementability score: 0.86
+
+Sources: [Beyond Source Records v1](https://arxiv.org/abs/2612.06827v1), [CoMem](https://github.com/Nemophilist117/CoMem)
+
+## December 14, 2026 update: admit evidence before reusable memory
+
+ADMIT separates tentative answer delivery from reusable memory admission. A candidate value is admitted only when it appears in reader-visible evidence, with one bounded reread before `NO_COMMIT`. Across three agent designs, the paper reports lexical contamination falling from 13.67% to zero while preserving a higher answer score than hard refusal at the same contamination level.
+
+Practical lesson:
+- type tentative output and reusable memory separately;
+- bind every write to the evidence actually shown to the reader;
+- retain non-reusable status records for failed admission;
+- expose only admitted values to later steps;
+- report semantic-truth limits beside lexical guarantees.
+
+Implementability score: 0.88
+
+Sources: [ADMIT v1](https://arxiv.org/abs/2612.18217v1), [public artifact](https://github.com/ShinJM-maker/ADMIT)
+
+## December 15, 2026 update: keep learned tools linked to verified experience
+
+ExperienceCompiler treats reusable procedures as compiled views over immutable verified instances. Every revision replays the request, starting state, trace, and accepted final state behind that tool. Applicability cues come from the same instance set, and outside-scope requests fall back to raw code or primitive tools.
+
+Practical lesson:
+- store verified experience as replayable evidence, not prose alone;
+- publish revisions only after all linked instances pass;
+- keep applicability and fallback beside the compiled tool;
+- report library-building cost separately from completion-token savings.
+
+Artifact caveat: the linked code and dataset URLs returned 404 during this run. The public project page says release links remain absent until access is confirmed.
+
+Implementability score: 0.62
+
+Sources: [ExperienceCompiler v1](https://arxiv.org/abs/2612.22033v1), [project page](https://our0boros.party/projects/experiencecompiler/)
+
+
+## December 16, 2026 update: prove ingestion and answers separately
+
+The LCM-X occurrence-contract study and CertMem expose two independent memory failure planes. A host adapter can lose or duplicate transcript events before retrieval begins. A complete store can still produce unsupported answers when conflicting facts are forced into one total order.
+
+Practical controls:
+- define canonical occurrence identity across retries, undos, merges, restarts, and outside deliveries;
+- reconcile transcript and store in both directions;
+- preserve source, valid time, dependencies, and deletion state with fact versions;
+- use partial priorities and deterministic undetermined answers when evidence cannot select one value;
+- test ingestion integrity separately from retrieval quality and answer correctness.
+
+Implementability scores: occurrence audit 0.87; certain-answer memory 0.72.
+
+Sources: [Lossless Is Not a Benchmark Score](https://arxiv.org/abs/2612.25039v1), [LCM-X](https://github.com/electricsheephq/lcm-x), [CertMem](https://arxiv.org/abs/2612.24625v1), [CertMem repository](https://github.com/EonHao/CertMem)

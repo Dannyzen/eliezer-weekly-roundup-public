@@ -456,3 +456,79 @@ Evidence caveat: the preregistered and post-hoc measures do not always agree, an
 Implementability score: 0.86
 
 Sources: [paper v1](https://arxiv.org/abs/2611.30483v1), [preregistration](https://osf.io/ms7ef), [harness and records](https://github.com/libredb/agent-blast-radius)
+
+## December 1, 2026 update: trusted launchers still need invocation-time control
+
+iMCP 1.9.0 identifies a local MCP client by verified code signature and publisher, then combines that identity with per-service write switches, selected roots, and compare-and-set file replacement. This improves admission without confusing launcher identity with user intent.
+
+Practical lesson:
+- admit clients by verified workload identity when the platform supports it;
+- derive the offered tool catalog from service policy;
+- keep mutation disabled by default for new sensitive surfaces;
+- bind writes to the last observed object version or hash;
+- require separate invocation approval for consequential effects;
+- retain client, policy, object version, action, and outcome receipts.
+
+Evidence caveat: code-signature verification is macOS-specific, and same-user software can still launch a trusted client with chosen commands.
+
+Implementability score: 0.88
+
+Source: [iMCP 1.9.0](https://github.com/mattt/iMCP/releases/tag/1.9.0)
+
+## December 13, 2026 update: publish parallel work through validated replay
+
+TMerge isolates concurrent human and agent branches, then replays tool calls against the current committed workspace. Recorded model replies are reused only while reconstructed inputs remain identical. External effects pass through a separate broker, and ambiguous delivery blocks publication.
+
+Practical lesson:
+- treat parallel workspaces as drafts;
+- retain model inputs, observations, tool calls, and read dependencies;
+- invalidate reuse at the first changed observation;
+- hold effectful writes until publication where possible;
+- fail closed on uncertain effects and undeclared endpoints;
+- run independent final-state verification before commit.
+
+Evidence caveat: the public implementation is alpha, exact matching is brittle, and provider effects remain architecture-heavy.
+
+Implementability score: 0.48
+
+Sources: [TMerge v1](https://arxiv.org/abs/2612.14219v1), [repository](https://github.com/WukLab/merge4agent)
+
+## December 14, 2026 update: carry cumulative authority across executor handoffs
+
+Independent CLI and MCP checks can each pass while the combined workflow exceeds a recipient quota or lets untrusted data influence an effect. The execution control plane must carry cumulative budget use and provenance labels across handoffs while applying each executor's local restrictions only during its call.
+
+Practical lesson:
+- assign one workflow identity across local and remote executors;
+- keep spent budgets and provenance outside the model transcript;
+- evaluate each proposed effect against cumulative workflow state;
+- scope executor-local restrictions to the active call;
+- retain handoff-state and effect receipts for replay.
+
+Implementability score: 0.58
+
+Source: [Delegation State Across CLI and MCP Calls v1](https://arxiv.org/abs/2612.18401v1)
+
+## December 15, 2026 update: keep intent parsing outside the trusted executor
+
+VIC-HTN restricts the LLM to a typed declarative intent. Deterministic code completes missing values, grounds execution fields from a trusted registry and pinned state, plans, checks constraints, and abstains. The paper reports 9.6 to 35.1 points of argument-correctness improvement and zero execution of 396 infeasible paired-world cases at planning.
+
+Practical lesson:
+- keep execution addresses and defaults out of model authority;
+- ground every critical field from versioned trusted state;
+- compile intent into a constrained plan;
+- check preconditions before authorization and at execution;
+- retain intent, plan, state version, checks, and effect receipt.
+
+Artifact caveat: the public repository is a README placeholder and says code and benchmark release are pending.
+
+Implementability score: 0.58
+
+Sources: [VIC-HTN v1](https://arxiv.org/abs/2612.21640v1), [repository placeholder](https://github.com/kang-hong-29/VIC-HTN)
+
+## December 18, 2026 update: reserve authority before execution
+
+Proof-carrying authorization needs state as well as policy. Verify the transition chain outside the model, reserve a matching consumable capability, issue one sink-checked lease, and stop automatic retry when the external effect is unknown. This proves at-most-once authorization while preserving a reconciliation path for uncertain effects.
+
+Implementability score: 0.67
+
+Source: [CapProof v1](https://arxiv.org/abs/2612.28569v1)

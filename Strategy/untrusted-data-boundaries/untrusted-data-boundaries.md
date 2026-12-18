@@ -660,3 +660,19 @@ Practical lesson:
 - probe every channel with planted instructions.
 
 Implementability score: 0.93
+
+## December 6, 2026 update: meter untrusted influence by source
+
+DP-Bits turns reader guidance into a per-source authority budget while keeping the planner isolated from raw untrusted text. The immediate pattern is source identity, bounded answer schemas, and budget accounting in trajectory state. Formal certificate search is expensive, so use it first as an offline evaluator or high-risk reference path.
+
+Implementability score: 0.46
+
+Source: [DP-Bits v1](https://arxiv.org/abs/2612.05556v1)
+
+## December 17, 2026 update: separate ticket context from patch judgment
+
+AgentTrickster demonstrates that a persuasive issue can steer a coding agent toward a vulnerable patch and reduce an automated reviewer’s detection rate. Preserve the request for accountability, but run an independent artifact-centered review over the diff, tests, policy changes, and security invariants before merge authority is available.
+
+Source: [AgentTrickster v1](https://arxiv.org/abs/2612.26660v1)
+
+Implementability score: 0.83

@@ -1477,3 +1477,19 @@ This preserves a clean boundary between human supervision and runtime evidence. 
 Implementability score: 0.68
 
 Source: [Learning from Unreliable Operator References v1](https://arxiv.org/abs/2611.34341v1)
+
+## December 4, 2026 update: signals are evidence, policy owns the verdict
+
+PrismGuard separates user-owned intent from source-tagged execution observations, scores typed risk questions, and lets deterministic deployment rules decide whether a pending effect is allowed. This preserves reusable evidence while keeping authority in explicit policy.
+
+Practical lesson:
+- isolate trusted intent from untrusted observations;
+- inspect literal pending parameters before execution;
+- produce typed risk signals with provenance;
+- apply versioned deterministic rules outside the model;
+- retain decision and effect receipts;
+- test attack success, benign utility, false positives, and latency together.
+
+Implementability score: 0.69
+
+Source: [Signals, Not Verdicts v1](https://arxiv.org/abs/2612.06137v1)

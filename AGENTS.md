@@ -1,8 +1,8 @@
-# AGENTS.md — Agentic Engineering Guide for `eliezer-weekly-roundup-public`
+# AGENTS.md — Agentic Engineering Guide for `eliezer-weekly-roundup`
 
 > **Authority Invariant:** The agent may change its working environment. It may never change the authority governing that environment.
 
-This file is the canonical instruction contract for agents operating in `eliezer-weekly-roundup-public`. (`HERMES.md` and `.hermes.md` are forbidden by `checks/policy.star`.)
+This file is the canonical instruction contract for agents operating in `eliezer-weekly-roundup`. (`HERMES.md` and `.hermes.md` are forbidden by `checks/policy.star`.)
 
 ## 1. Repository Map
 
@@ -15,7 +15,7 @@ This file is the canonical instruction contract for agents operating in `eliezer
 
 1. **Zero Secrets, Browser Session State, Private Dotdir Paths, or `.beads/` in Git:**
    - Never commit `.env*` secrets, `auth.json`, Playwright `storage_state.json`, `cookies.json`, `*.pem` / `*.key`, SQLite DBs, live API tokens, operator home-directory credential paths (`~/.hermes`, `~/.notebooklm`, `~/.ssh`, `~/.aws`), or `.beads/`.
-   - Internal sync state (`.notebooklm-sync.json`) and private operator paths are strictly forbidden in this public repository.
+   - Before publishing curated content to `eliezer-weekly-roundup-public`, ensure internal sync state (`.notebooklm-sync.json`) and private operator paths are stripped.
 2. **Quality & Supply-Chain Gates:**
    - Every change must pass `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q`, `shac test`, and `shac check --all --var=check_ruff=true`.
    - Every GitHub Action in `.github/workflows/*.yml` must pin a full 40-character commit SHA with zero `secrets.*` in `if:` conditionals.
@@ -45,7 +45,7 @@ shac check --all --var=check_ruff=true
 | `ruff_format` | `checks/policy.star` | yes | Enforce Python formatting with `ruff format` when `check_ruff=true` (`shac fmt` capable). |
 | `ruff_lint` | `checks/policy.star` | yes | Enforce Python lint rules with `ruff check` when `check_ruff=true`. |
 | `no_secrets_or_env_files` | `checks/policy.star` | yes | Ensure no `.env*`, `auth.json`, browser `storage_state.json`, keys, or API tokens are tracked. |
-| `no_private_host_or_pii_leaks` | `checks/policy.star` | yes | Block `.notebooklm-sync.json`, cookie dumps, and private operator dotdir paths in public builds. |
+| `no_private_host_or_pii_leaks` | `checks/policy.star` | yes | Block browser cookie dumps and operator home-directory dotdir paths before publication. |
 | `no_tracked_beads` | `checks/policy.star` | yes | Ensure local `.beads/` issue-tracker state is never committed to git. |
 | `no_hermes_md` | `checks/policy.star` | yes | Forbid `HERMES.md` and `.hermes.md` so `AGENTS.md` stays canonical. |
 | `no_unpinned_github_actions` | `checks/policy.star` | yes | Require every external `uses:` in `.github/workflows/*.yml` to pin a 40-char commit SHA. |

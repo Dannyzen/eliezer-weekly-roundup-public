@@ -232,3 +232,27 @@ Evidence caveat: the 185-record workload is authored mechanism evidence and the 
 Implementability score: 0.83
 
 Source: [Evidence-Guided Recovery](https://arxiv.org/abs/2610.41453v1)
+
+
+## December 3, 2026 update: persist steering before distributing execution
+
+Mastra core 1.87.0 persists pending and queued signals in shared memory storage so a message can reach a run whose next model call executes in another process. Tenant-aware schedules and an external tick runner extend the same rule to time-based work.
+
+Practical rule: steering, queue position, schedule ticks, and provider continuation state are runtime objects. Give them durable identities, idempotent claim transitions, and restart tests rather than process-local callbacks.
+
+Source: [Mastra core 1.87.0 release](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.87.0)
+
+## December 4, 2026 update: the runtime keeps task state
+
+Perdura binds operation phases, persistent values, and unfinished work to one ledger position, then projects current state into the next model call. A restart restores state without replaying completed effects, while uncertain external calls remain explicit.
+
+Practical lesson:
+- record committed, executing, settled, failed, and uncertain operation phases;
+- commit namespace versions with the steps that produced them;
+- model waits and completion conditions as runtime objects;
+- test interruption at every effect and settlement boundary;
+- keep the full ledger queryable while projecting only current state into context.
+
+Implementability score: 0.78
+
+Sources: [Perdura v1](https://arxiv.org/abs/2612.05288v1), [implementation repository](https://github.com/R0k1e/perdura-agent)

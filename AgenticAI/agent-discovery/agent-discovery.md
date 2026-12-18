@@ -122,3 +122,17 @@ Implementability score: 0.88
 Sources:
 - [RATED paper v1](https://arxiv.org/abs/2610.13889v1)
 - [EcoAgent repository](https://github.com/Elliotes/EcoAgent)
+
+## December 15, 2026 update: discover producers for unmet execution dependencies
+
+ActiveTool separates acquisition-target selection from query rendering. Models shown the prerequisite frontier still selected an on-frontier target in at most 20% of decisions. Governing selection through the dependency model raised PlanBench-XL completion from 8.3% to 56.7%.
+
+Practical lesson:
+- infer the missing typed input at the stalled execution state;
+- retrieve a capability that produces that input;
+- grade target choice before query wording or retrieval ranking;
+- cap discovery and return unresolved dependencies explicitly.
+
+Implementability score: 0.68
+
+Source: [ActiveTool v1](https://arxiv.org/abs/2612.22756v1)

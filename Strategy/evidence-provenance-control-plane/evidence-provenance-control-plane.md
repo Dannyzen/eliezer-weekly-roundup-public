@@ -417,3 +417,21 @@ Sources: [Agent-as-a-Verifier v1](https://arxiv.org/abs/2611.34132v1), [General-
 Path claims and dependency rules in AGENTS.md, CLAUDE.md, and related files are policy-bearing evidence. Check them against the repository tree and import graph, then bind the receipt to the context revision, source commit, checker version, and exact claims evaluated. Context can guide planning only within the validity window of that receipt.
 
 Source: https://arxiv.org/abs/2611.29916v1
+
+
+## December 16, 2026 update: privacy transforms must preserve diagnostic relations
+
+Trace redaction is an evidence transformation. If it removes the equality, inequality, or fragment relationship that defines a fault, the resulting trace cannot support the original diagnosis.
+
+Practical controls:
+- use per-trace keys and canonicalization;
+- propagate stable tokens through messages and tool records;
+- derive bounded fragment tokens only for workflow-relevant partial identifiers;
+- test leakage and diagnosability with seeded faults;
+- preserve retry and control context needed to interpret repeated actions.
+
+The study's strongest improvement depended on high detector recall and weakened sharply with Microsoft Presidio, so detection coverage remains the first gate.
+
+Implementability score: 0.82
+
+Sources: [When Redaction Breaks Debugging](https://arxiv.org/abs/2612.23685v1), [repository](https://github.com/chaitanyaanneresearch-blip/when-redaction-breaks-debugging), [Zenodo artifact](https://doi.org/10.5281/zenodo.25220521)

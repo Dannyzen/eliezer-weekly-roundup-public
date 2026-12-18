@@ -182,3 +182,11 @@ Implementability score: 0.72
 
 Source:
 - [Who Holds the Pen?](https://arxiv.org/abs/2609.29921v1)
+
+## December 18, 2026 update: compile grants into consumable action authority
+
+A durable authority manifest should root permission in a typed owner grant, preserve attenuation across state transitions, and bind the result to one canonical action. Memory, documents, delegation, and tool output can support the proof, but they cannot create or replay authority.
+
+Implementability score: 0.67
+
+Source: [CapProof v1](https://arxiv.org/abs/2612.28569v1)

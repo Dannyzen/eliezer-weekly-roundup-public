@@ -233,3 +233,11 @@ Practical lesson:
 Implementability score: 0.92
 
 Source: [agentproto November 27 release](https://github.com/agentproto/ts/releases/tag/release%2F2026-11-27)
+
+## December 18, 2026 update: admit sessions against all-miss capacity
+
+Prefix-cache hits can disappear under a short multi-turn surge, leaving queues and uncached prefill work growing after the surge ends. Calibrate each pool's cache-disabled throughput, then cap, pause, park, or shed sessions before active load crosses that stability boundary. Make spillover routing aware of the destination pool's cache pressure.
+
+Implementability score: 0.76
+
+Source: [Prefix-Cache Thrashing v1](https://arxiv.org/abs/2612.29390v1)

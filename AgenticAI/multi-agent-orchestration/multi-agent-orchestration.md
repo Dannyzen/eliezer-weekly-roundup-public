@@ -458,3 +458,37 @@ Artifact status: the public repository resolved and was inspected read-only.
 Implementability score: 0.84
 
 Sources: [CypherMAS v1](https://arxiv.org/abs/2611.33242v1), [repository](https://github.com/Andoree/CypherMAS)
+
+
+## December 3, 2026 update: orchestration needs an admission test and an executable plan
+
+Two results define a tighter control loop. The preregistered handoff study found no interface convention that generalized across task sets, and the single-agent control was cheapest without being quality-dominated. COS shows the architecture to use after delegation earns its place: compile coordination into a validated script, preserve evidence separately, and revise only the orchestration strategy from trace-grounded failures.
+
+Practical rule: start with one context, admit parallelism only on measured benefit, and bind every admitted workflow to an executable run plan plus exact merge checks.
+
+Sources: [preregistered handoff study v1](https://arxiv.org/abs/2612.04274v1), [Code as Orchestration v1](https://arxiv.org/abs/2612.03504v1)
+
+## December 6, 2026 update: verify multiplicity from implemented topology
+
+A study of 443 LangGraph systems found that 67.3% were fixed workflows or single-agent applications and 40.7% of systems making architectural claims overstated multiplicity. Audit model call sites, handoff edges, shared state, process isolation, credentials, and dynamic role creation. Keep the single-agent baseline until extra agents prove capability or fault-isolation value.
+
+Implementability score: 0.88
+
+Sources: [Are They Really Multi-Agent? v1](https://arxiv.org/abs/2612.05071v1), [replication package](https://zenodo.org/records/24770819)
+
+## December 13, 2026 update: communication must beat equal-budget controls
+
+A Hugging Face experiment compared serial solo, independent voting, a hidden board, and a visible facts-only board on the same 60 HiddenBench questions and generation caps. The visible board beat independent voting by 10 questions with split evidence at the larger cap. With shared evidence, it solved 29 questions versus 18 for the vote, while hiding the same board reduced the team to 17.
+
+Practical lesson:
+- compare solo, vote, hidden-message, and visible-message conditions;
+- constrain shared messages to source evidence;
+- measure paired wins, losses, latency, tokens, and utilization;
+- preserve sender, reader, source packet, and outcome receipts;
+- admit communication only when it earns its cost.
+
+Evidence caveat: one quantized model and 60 questions establish a useful evaluation method, not universal swarm superiority.
+
+Implementability score: 0.88
+
+Source: [Swarms, Solos, Messageboards, and Artifactory](https://huggingface.co/blog/training-swarms-part-2)

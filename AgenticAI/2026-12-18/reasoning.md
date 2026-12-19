@@ -1,78 +1,98 @@
-# AgenticAI Daily Analysis: 2026-12-18
+# AgenticAI Weekly Analysis: 2026-12-18
 
-## Thesis
+## Weekly thesis
 
-Agent runtimes need explicit stability controls at three different layers: progress detection inside the harness, acceptance contracts at the browser boundary, and admission control at the serving boundary.
+The strongest engineering signal this week is that agent capability must be compiled from evidence and kept inside explicit runtime contracts. Reliable systems prove progress, content delivery, memory occurrence, tool applicability, and evaluation scope separately.
 
-## 1. Stop self-induced harness livelock with progress events
+## 1. Runtime stability needs progress, delivery, and capacity contracts
 
-A coding agent can read every required file and still fail because compaction repeatedly evicts a different needed file. The authors replaced the model with a deterministic script that reads missing files and acts as soon as all inputs are present. That script still looped in six released harnesses at selected settings. Pre-registered predictions matched 60 of 62 held-out outcomes. One Hermes run sent 132 million input tokens without producing a result.
+Three failures that often look unrelated share one cause: the runtime accepts a weak proxy for success. A harness counts turns while compaction creates a deterministic loop. A browser reports HTTP success while required evidence is missing. An inference pool assumes cached throughput while a brief all-miss surge destroys the cache and grows the queue.
 
-The proposed monitor treats new text from unseen tool calls or a new tool-plus-arguments combination as progress. It stopped all 48 held-out scripted loops, allowed all 48 controls to finish, and reduced forwarded tokens on loops by 86.8% to 99.8%.
+The livelock monitor stopped all 48 held-out scripted loops, passed all 48 controls, and reduced forwarded loop tokens by 86.8% to 99.8%. LexBench-Web-Fetch provides 532 live-web tasks with acceptance predicates for text, records, links, and files. Prefix-cache experiments show that per-pool session caps can preserve stability where naive spillover routing spreads collapse.
 
-Why it matters: step limits and timeouts cap damage after the loop. A progress governor detects the loop's mechanism and can stop it before token and latency costs explode.
+Why it matters: timeouts, status codes, and nominal throughput are damage limits or transport signals. They are not evidence that useful work advanced.
 
-Stack fit: agent harness liveness, context compaction, and cancellation policy.
+Fit in the stack: harness liveness, browser evaluation, serving admission, and recovery.
 
-Explore now:
-- define typed progress events for new evidence, new writes, and novel tool calls;
-- count compaction epochs and repeated summary requests separately from model turns;
-- stop sessions that consume epochs without progress;
-- preserve a compact diagnostic receipt with the last progress event and repeated call signature;
-- test the guard against real productive retries so it fails open only when progress is visible.
-
-Artifact status: the paper describes the monitor and reproducible harness experiments, but this scan found no public implementation repository on the primary paper surfaces.
-
-Implementability score: **0.94**
-
-Core source: [Self-Induced Livelock in LLM Agent Harnesses v1](https://arxiv.org/abs/2612.29384v1)
-
-## 2. Grade browser tools on delivered content, not HTTP success
-
-LexBench-Web-Fetch separates transport success from usable content delivery. Its v5.0.0 dataset contains 532 tasks across static, dynamic, popular, access-restricted, article, document, embedded-media, and direct-media categories. Each task has acceptance contracts for delivered text, structured records, links, or files under main-content and full-content scopes.
-
-Why it matters: an HTTP 200, a non-empty response, or a plausible extraction does not prove that an agent received the evidence needed for its task. Browser and extraction layers need task-specific outcome checks plus latency and cost evidence.
-
-Stack fit: browser-tool evaluation, retrieval reliability, and delivery-surface acceptance testing.
-
-Explore now:
-- use Webstone's versioned Web Fetch track for comparative evaluation;
-- keep dataset revision, tool configuration, output, latency, and cost together;
-- define a small private task suite for the sites and documents an agent actually depends on;
-- require acceptance predicates for text, records, links, and files instead of status-code checks;
-- replay failures after browser or extractor upgrades.
-
-Artifact status: Webstone is a public Apache-2.0 repository with a populated main branch and release v0.12.0 published on 2026-12-17. The public Hugging Face dataset is ungated, versioned, and contains 532 rows. Repository and dataset contents were inspected read-only. Nothing was cloned or executed.
+Implement now:
+- emit typed progress events for new evidence, new writes, and novel tool calls;
+- stop compaction epochs that consume budget without progress;
+- grade browsers with task-specific content predicates, latency, and cost;
+- calibrate all-miss throughput and enforce per-pool session caps;
+- preserve stop, delivery, and overload receipts for regression replay.
 
 Implementability score: **0.95**
 
-Core sources: [LexBench-Web-Fetch v1](https://arxiv.org/abs/2612.28703v1), [Webstone](https://github.com/lexmount/webstone), [LexBench-Web-Fetch dataset](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch)
+Core sources: [Self-Induced Livelock v1](https://arxiv.org/abs/2612.29384v1), [LexBench-Web-Fetch v1](https://arxiv.org/abs/2612.28703v1), [Prefix-Cache Thrashing v1](https://arxiv.org/abs/2612.29390v1)
 
-## 3. Put agent-serving admission below the all-miss boundary
+Tools and artifacts: [Webstone](https://github.com/lexmount/webstone), [LexBench-Web-Fetch dataset](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch), OpenTelemetry, vLLM, SGLang.
 
-Multi-turn agents resend growing contexts and rely on prefix-cache hits to avoid repeated prefill. The study shows a sharp stability boundary: above an engine's cache-disabled throughput, first-come-first-served scheduling can lose its cache hits, grow its queue, and stay collapsed after a short surge. Across SGLang and vLLM, 200-session surges caused persistent thrashing in 30 of 30 initial runs and 8 of 8 A40 runs. Median session latency increased at least 20.8 to 35.4 times where measured, while uncached prefill tokens increased 9.5 to 25.9 times.
+## 2. Memory integrity begins before retrieval
 
-Concurrency caps prevented thrashing in 30 of 30 runs. Mid-overload pausing restored cache hits across A100, A40, and four-GPU 32B settings. Load-aware escape routing spread the collapse to all four replicas, while per-replica caps kept hits cluster-wide.
+LCM-X shows why benchmark scores cannot prove that a deployed memory adapter retained what the host emitted. Replay, retry, merge, restart, undo, and outside delivery create occurrence semantics that storage must preserve or mark as uncertain. The live audit found a stored match for every final transcript row and for each of 932 prompts per version, while still surfacing visible copies and one reproduced shipped loss in a stub-host case.
 
-Why it matters: autoscaling and spillover routing can amplify an overload when every replica depends on cache hits for capacity. Admission must use all-miss throughput and active-session pressure, not nominal cached throughput.
+The adjacent ADMIT result strengthens the same boundary from another direction: a tentative answer can be delivered without becoming reusable memory. Support-gated admission reduced reported lexical contamination from 13.67% to zero across three evaluated agent designs.
 
-Stack fit: inference serving, queue admission, prefix-cache telemetry, and overload control.
+Why it matters: retrieval quality is downstream of ingestion identity and write admission. A system can score well while losing, duplicating, or laundering memory.
 
-Explore now:
-- benchmark each serving pool's all-miss throughput;
-- expose active sessions, prefix-hit rate, uncached prefill, queue growth, and on-time goodput;
-- cap, pause, park, or shed before the pool crosses its calibrated stability boundary;
-- make escape routing aware of destination cache pressure;
-- test surge and recovery behavior, not only steady-state throughput.
+Fit in the stack: host adapters, persistent memory, replay, provenance, and write policy.
 
-Caveat: the exact cap is engine, model, context, GPU, and scheduler specific. This is a calibrated operational control, not a universal constant.
+Implement now:
+- assign stable occurrence identities and model replay, retry, merge, and composite relations;
+- reconcile transcript to store and store to transcript;
+- separate tentative output from reusable records;
+- require evidence-bound admission receipts for durable writes;
+- retain uncertainty rather than silently collapsing doubtful copies.
 
-Artifact status: the paper references released serving engines and workloads, but this scan found no paper-specific public reproduction repository.
+Implementability score: **0.87**
 
-Implementability score: **0.76**
+Core sources: [Memory Occurrence Integrity v1](https://arxiv.org/abs/2612.25039v1), [ADMIT v1](https://arxiv.org/abs/2612.18217v1)
 
-Core source: [Prefix-Cache Thrashing v1](https://arxiv.org/abs/2612.29390v1)
+Tools and artifacts: [LCM-X](https://github.com/electricsheephq/lcm-x), [ADMIT](https://github.com/ShinJM-maker/ADMIT), append-only event logs, bidirectional reconciliation tests.
+
+## 3. Reusable capability should carry its regression evidence
+
+ExperienceCompiler keeps each compiled tool linked to its initial state, executable trace, verified final state, replay suite, and applicability conditions. Verified code improved cross-model transfer by more than 50 points over prose summaries, while compiled tools used 38.5% to 72.5% fewer completion tokens than raw code at similar accuracy.
+
+Programmatic Inference and Mellea add a complementary pattern: generated programs can include typed requirements, validation predicates, bounded repair, and recorded predicate outcomes. The compile step becomes useful because its evidence remains available for revision and replay.
+
+Why it matters: a learned skill without source instances or replay gates is compressed folklore. It can drift, overgeneralize, and break prior callers without detection.
+
+Fit in the stack: skills, tool generation, structured inference, regression testing, and cross-model transfer.
+
+Implement now:
+- bind every reusable tool to immutable verified instances;
+- replay all linked instances on revision;
+- derive applicability from the same evidence;
+- restrict generated programs to a typed, auditable surface;
+- retain predicate outcomes and primitive fallbacks.
+
+Implementability score: **0.62**
+
+Core sources: [ExperienceCompiler v1](https://arxiv.org/abs/2612.22033v1), [Programmatic Inference](https://huggingface.co/blog/ibm-research/programmatic-inference)
+
+Tools and artifacts: [Mellea](https://github.com/generative-computing/mellea), Pydantic, property tests, replay fixtures.
+
+## 4. Specialization earns its place through controlled evidence
+
+This week produced three practical checks for specialized agents. GitHub decision models expose probability-bearing boolean, multiple-choice, and scoring calls for bounded routing. A facts-only board let four small agents beat equal-budget independent voting on HiddenBench, including an 11-question gain when every agent began with the same evidence. Skill evaluation showed that routing, procedural adherence, and verification scope must be measured separately, with only nine of 54 evaluated settings showing statistically significant resolution gains.
+
+Why it matters: extra agents, models, or skills are overhead until a controlled comparison shows where they improve outcomes.
+
+Fit in the stack: model routing, multi-agent communication, skill admission, and evaluation design.
+
+Implement now:
+- shadow-test decision models against existing escalation and routing rules;
+- compare solo, vote, hidden-message, and visible-message systems at equal token budgets;
+- trace skill routing, adherence, and requirement-to-check coverage separately;
+- promote specialization only when it beats the simpler control.
+
+Implementability score: **0.74**
+
+Core sources: [GitHub Copilot decision models](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/), [Swarms, Solos, Messageboards, and Artifactory](https://huggingface.co/blog/training-swarms-part-2), [Skill usefulness evaluation v1](https://arxiv.org/abs/2612.26833v1)
+
+Tools and artifacts: Copilot SDK decision RPCs, matched-budget evaluation ladders, per-skill verification matrices.
 
 ## Working conclusion
 
-Stability is a runtime contract. Detect progress before a harness spins, verify delivered evidence before a browser result is accepted, and admit sessions below the cache-disabled capacity that still holds when every prefix misses.
+Agent engineering is moving from prompt craft toward evidence-bearing compilation. The practical sequence is clear: prove the input occurrence, admit only supported state, compile bounded capability, enforce runtime progress and delivery, then measure specialization against a simpler control.

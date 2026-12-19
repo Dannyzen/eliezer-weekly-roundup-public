@@ -2052,3 +2052,11 @@ Context compaction can create a cycle where each reread evicts another required 
 Implementability score: 0.94
 
 Source: [Self-Induced Livelock v1](https://arxiv.org/abs/2612.29384v1)
+
+## December 19, 2026 update: train and grade across actual harness modes
+
+The Qwen4 Pi adapter is trained across low, high, and xhigh reasoning modes and evaluated by output tokens per solved attempt. Treat reasoning effort, prompt variants, tools, and trajectory limits as versioned harness inputs. Compare checkpoints inside the target harness and keep task success beside token, tool, latency, and cost measures.
+
+Implementability score: 0.72
+
+Sources: [Qwen4 harness adapters](https://huggingface.co/blog/qwen4-harness-adapters), [adapter model card](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted)

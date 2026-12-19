@@ -1493,3 +1493,11 @@ Practical lesson:
 Implementability score: 0.69
 
 Source: [Signals, Not Verdicts v1](https://arxiv.org/abs/2612.06137v1)
+
+## December 19, 2026 update: bounded decision outputs still need policy
+
+Tazo's audio model always scores supplied options, which removes free-text parsing from turn-taking and interruption decisions. Its probabilities are explicitly uncalibrated and its streaming boundary is weak. Preserve the score as evidence, then let versioned policy own thresholds, abstention, fallback, and any resulting action.
+
+Implementability score: 0.68
+
+Sources: [tazo-decision-v1 article](https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio), [model card](https://huggingface.co/tazolabs/tazo-decision-v1)

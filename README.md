@@ -2,14 +2,21 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily scan: 2026-12-18
+## Latest daily research: 2026-12-19
 
-Today's strongest signal is explicit runtime stability: detect harness progress, verify browser delivery, admit sessions below all-miss serving capacity, and bind side effects to consumable authorization.
+Bounded control specialization is the new signal: train against the real harness, assign narrow routing and perception judgments to dedicated scoring models, and keep action authority in deterministic policy.
 
-- [Daily roundup](roundups/2026-12-18.md)
-- [AgenticAI daily analysis](AgenticAI/2026-12-18/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-12-18/sovereignty.md)
-- [Latest weekly synthesis](roundups/2026-12-04.md)
+- [Daily roundup](roundups/2026-12-19.md)
+- [AgenticAI daily analysis](AgenticAI/2026-12-19/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-12-19/sovereignty.md)
+
+## Latest weekly synthesis: 2026-12-18
+
+This week converges on evidence-bearing compilation under explicit runtime authority. Preserve raw evidence, compile narrow capabilities from verified instances, measure progress and delivery directly, and require a separate authority chain before side effects or shared-state publication.
+
+- [Friday synthesis](roundups/2026-12-18.md)
+- [AgenticAI weekly analysis](AgenticAI/2026-12-18/reasoning.md)
+- [Strategy weekly analysis](Strategy/2026-12-18/sovereignty.md)
 
 ## Browse by category
 

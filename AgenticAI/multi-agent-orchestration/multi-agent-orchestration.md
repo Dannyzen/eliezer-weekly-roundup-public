@@ -492,3 +492,11 @@ Evidence caveat: one quantized model and 60 questions establish a useful evaluat
 Implementability score: 0.88
 
 Source: [Swarms, Solos, Messageboards, and Artifactory](https://huggingface.co/blog/training-swarms-part-2)
+
+## December 19, 2026 update: collaboration is a separately trained behavior
+
+SmolSwarm reports that collaboration-specific self-distillation improves team accuracy and participation, while ordinary solo fine-tuning raises solo accuracy and harms team-of-four performance. Preserve solo, vote, hidden-message, and visible-message controls, then measure silent agents, message use, token cost, latency, and merged-output quality.
+
+Implementability score: 0.46
+
+Source: [SmolSwarm](https://huggingface.co/blog/smolswarm)

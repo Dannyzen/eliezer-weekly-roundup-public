@@ -450,3 +450,11 @@ AgentOpt v0.2 treats routing configuration as a search over complete model assig
 Implementability score: 0.72. The search methodology is reproducible, but no exact public package artifact was verified from the primary source.
 
 Source: [AgentOpt v0.2 v1](https://arxiv.org/abs/2612.17228v1)
+
+## December 19, 2026 update: learn handoff readiness, govern the threshold
+
+Nemotron Decision turns coding-agent handoff into a bounded readiness score. Shadow it first, measure false and missed handoffs by workload slice, and select the lowest-cost threshold that still passes the solve-rate gate. Preserve a capable-model fallback and keep the route decision separate from effect authority.
+
+Implementability score: 0.82
+
+Sources: [Nemotron handoff study](https://huggingface.co/blog/nvidia/nemotron-decide-handoff), [Switchyard](https://github.com/NVIDIA-NeMo/Switchyard)

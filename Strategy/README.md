@@ -1,38 +1,38 @@
 # Strategy
 
-The December 19 daily addendum sharpens the control boundary: decision scores are useful evidence, while thresholds, fallbacks, publication, and effect authority remain explicit policy.
+The December 20 daily addendum treats capability as a qualified release object: identity, operating scope, verifier evidence, and rollback remain explicit across handoffs.
 
 ## Latest daily findings
 
-### Treat decision scores as evidence, never authority
+### Transfer capability through executable qualification contracts
 
-Summary: readiness and perception scores should inform a versioned policy that owns model handoff, turn completion, and downstream action.
+Summary: TENET separates program identity from qualification authority and validates continuity at every handoff rather than only at lineage endpoints.
 
-Analysis: [Governed decision scores](2026-12-19/sovereignty.md#1-treat-decision-scores-as-evidence-never-as-authority)
+Analysis: [Executable qualification contracts](2026-12-20/sovereignty.md#1-transfer-capability-through-executable-qualification-contracts)
 
-Core sources: [Nemotron handoff](https://huggingface.co/blog/nvidia/nemotron-decide-handoff), [Tazo model card](https://huggingface.co/tazolabs/tazo-decision-v1)
-
-Implementable now:
-- preserve scores, thresholds, inputs, and chosen routes
-- calibrate by workload and error cost
-- add abstention bands and deterministic fallbacks
-
-Implementability score: **0.82**
-
-### Collaboration training does not remove publication controls
-
-Summary: better message-board participation does not prove claim validity or authorize a merged artifact or external effect.
-
-Analysis: [Collaboration publication boundary](2026-12-19/sovereignty.md#2-collaboration-training-does-not-remove-publication-controls)
-
-Core source: [SmolSwarm](https://huggingface.co/blog/smolswarm)
+Core source: [TENET](https://arxiv.org/abs/2612.29296v1)
 
 Implementable now:
-- require source-linked messages
-- validate merged artifacts independently
-- keep publication and effects behind explicit grants
+- type code identity, qualification identity, scope, verifiers, dependencies, and rollback
+- invalidate qualification when any bound identity changes
+- refuse out-of-scope dispatch
 
-Implementability score: **0.64**
+Implementability score: **0.57**
+
+### Keep partial readiness least privilege
+
+Summary: source-ready access can permit inspection while dependency, type-check, execution, and publication capabilities remain separately gated.
+
+Analysis: [Partial readiness](2026-12-20/sovereignty.md#2-partial-readiness-must-remain-least-privilege)
+
+Core source: [agentproto December 19 release](https://github.com/agentproto/ts/releases/tag/release/2026-12-19)
+
+Implementable now:
+- map operations to prerequisite capabilities
+- deny dependent operations after failure or cancellation
+- retain capability-state transitions in the session receipt
+
+Implementability score: **0.86**
 
 ## Latest weekly findings
 

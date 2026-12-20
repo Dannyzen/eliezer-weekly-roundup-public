@@ -1501,3 +1501,19 @@ Tazo's audio model always scores supplied options, which removes free-text parsi
 Implementability score: 0.68
 
 Sources: [tazo-decision-v1 article](https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio), [model card](https://huggingface.co/tazolabs/tazo-decision-v1)
+
+## December 20, 2026 update: capability needs independent qualification authority
+
+TENET separates program identity from qualification authority and gates selection and rollback with executable contracts. Endpoint success is insufficient because intermediate handoffs can lose capability even when the first and last versions pass.
+
+Practical lesson:
+- bind artifact identity, qualification identity, operating scope, verifiers, dependencies, and rollback;
+- validate every handoff and selected version;
+- invalidate qualification when any bound identity changes;
+- refuse dispatch outside the qualified scope.
+
+Artifact caveat: no public implementation repository was linked from the arXiv page during this scan.
+
+Implementability score: 0.57
+
+Source: [Executable contracts and version selection v1](https://arxiv.org/abs/2612.29296v1)

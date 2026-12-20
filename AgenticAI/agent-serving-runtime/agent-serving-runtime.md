@@ -241,3 +241,17 @@ Prefix-cache hits can disappear under a short multi-turn surge, leaving queues a
 Implementability score: 0.76
 
 Source: [Prefix-Cache Thrashing v1](https://arxiv.org/abs/2612.29390v1)
+
+## December 20, 2026 update: expose readiness per capability
+
+agentproto now separates source checkout, dependency installation, and type checking into typed states. Sessions can begin with sources ready while commands wait for the exact capabilities they require.
+
+Practical lesson:
+- model source, dependency, type-check, credential, sandbox, and network readiness separately;
+- bind each command to explicit prerequisites;
+- preserve failed and cancelled states with recovery messages;
+- test scheduler-slot release and reacquisition around waits.
+
+Implementability score: 0.88
+
+Source: [agentproto December 19 release](https://github.com/agentproto/ts/releases/tag/release/2026-12-19)

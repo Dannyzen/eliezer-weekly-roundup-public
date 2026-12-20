@@ -500,3 +500,18 @@ SmolSwarm reports that collaboration-specific self-distillation improves team ac
 Implementability score: 0.46
 
 Source: [SmolSwarm](https://huggingface.co/blog/smolswarm)
+
+## December 20, 2026 update: one optimized agent is the admission control
+
+A controlled comparison found that Sonnet 5 and Gemini 3.8 Flash single-agent systems matched or beat every tested multi-agent system when test-time compute was comparable, often at lower cost and latency. Multi-agent gains remained on older or weaker backbones where fresh contexts mitigated early stopping or long-trajectory plateaus.
+
+Practical lesson:
+- optimize one context first;
+- equalize tools and test-time compute;
+- measure success, cost, latency, duplication, and integration failures;
+- admit subagents only for measured context isolation, modularity, fault isolation, or evidence-diversity gains;
+- rerun admission when the base model changes.
+
+Implementability score: 0.92
+
+Source: [What Do Additional Agents Buy? v1](https://arxiv.org/abs/2612.28759v1)

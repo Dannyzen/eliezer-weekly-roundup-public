@@ -1,53 +1,53 @@
 # AgenticAI
 
-The December 19 daily addendum shows a move toward bounded control specialization: train against the real harness, score narrow decisions, and measure collaboration separately from solo ability.
+The December 20 daily addendum favors architectural restraint: optimize one agent first, value memory by downstream decisions, and expose runtime preparation as typed capability state.
 
 ## Latest daily findings
 
-### Harness adapters should optimize cost per solved task
+### Optimize one agent before multiplying it
 
-Summary: one Qwen4 adapter spans three Pi reasoning levels and is evaluated by task success plus output tokens per solved attempt.
+Summary: modern backbones matched or beat the tested multi-agent systems under comparable test-time compute, often with lower cost and latency.
 
-Analysis: [Harness-conditioned post-training](2026-12-19/reasoning.md#1-train-the-model-inside-the-harness-and-grade-cost-per-solved-task)
+Analysis: [Single-agent control](2026-12-20/reasoning.md#1-optimize-one-agent-before-adding-more-agents)
 
-Core sources: [article](https://huggingface.co/blog/qwen4-harness-adapters), [model card](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted)
-
-Implementable now:
-- score cost per solved task by effort level
-- evaluate checkpoints inside the production harness
-- shadow the released adapter against the base model
-
-Implementability score: **0.72**
-
-### Dedicated decision models make control measurable
-
-Summary: Nemotron handoff readiness and Tazo audio decisions produce bounded scores for model routing and voice-agent control.
-
-Analysis: [Dedicated decision models](2026-12-19/reasoning.md#2-put-narrow-control-decisions-into-dedicated-scoring-models)
-
-Core sources: [Nemotron handoff](https://huggingface.co/blog/nvidia/nemotron-decide-handoff), [Tazo audio decision model](https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio)
+Core source: [controlled SAS and MAS comparison](https://arxiv.org/abs/2612.28759v1)
 
 Implementable now:
-- shadow readiness scores beside current routes
-- calibrate thresholds on representative workloads
-- use abstention bands and safe fallbacks
+- keep a compute-matched single-agent baseline
+- measure success, cost, latency, duplication, and integration failures
+- admit subagents only for measured mechanism-level gains
 
-Implementability score: **0.70**
+Implementability score: **0.92**
 
-### Collaboration behavior needs its own training and controls
+### Value memory by downstream decisions
 
-Summary: SmolSwarm improves team performance through collaboration-specific self-distillation, while ordinary solo fine-tuning harms team behavior in the reported comparison.
+Summary: trajectory-grounded valuation estimates whether delivered memory changes downstream utility and reports evidence sufficiency.
 
-Analysis: [Collaboration self-distillation](2026-12-19/reasoning.md#3-train-collaboration-behavior-then-keep-the-equal-budget-control)
+Analysis: [Decision-value memory](2026-12-20/reasoning.md#2-value-memory-by-downstream-decision-contribution)
 
-Core source: [SmolSwarm](https://huggingface.co/blog/smolswarm)
+Core source: [Value-aware Memory](https://arxiv.org/abs/2612.29081v1)
 
 Implementable now:
-- preserve equal-budget solo and voting controls
-- measure silent agents and message use
-- train from source-linked or deterministically graded collaboration
+- link memory delivery to the next action and verifier result
+- estimate value inside bounded workflow families
+- retain reliability beside learned value
 
-Implementability score: **0.46**
+Implementability score: **0.64**
+
+### Expose preparation as typed capability state
+
+Summary: source checkout, dependencies, and type checking can progress independently while commands wait for the exact capability they require.
+
+Analysis: [Typed preparation state](2026-12-20/reasoning.md#3-expose-preparation-as-typed-capability-state)
+
+Core source: [agentproto December 19 release](https://github.com/agentproto/ts/releases/tag/release/2026-12-19)
+
+Implementable now:
+- model readiness per capability
+- bind commands to explicit prerequisites
+- preserve failure and cancellation receipts
+
+Implementability score: **0.88**
 
 ## Latest weekly findings
 

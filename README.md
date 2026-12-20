@@ -2,13 +2,13 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily research: 2026-12-19
+## Latest daily research: 2026-12-20
 
-Bounded control specialization is the new signal: train against the real harness, assign narrow routing and perception judgments to dedicated scoring models, and keep action authority in deterministic policy.
+The smallest architecture that can prove its work is the control: optimize one agent before adding more, value memory by downstream decisions, expose readiness by capability, and qualify every promoted capability with executable evidence.
 
-- [Daily roundup](roundups/2026-12-19.md)
-- [AgenticAI daily analysis](AgenticAI/2026-12-19/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-12-19/sovereignty.md)
+- [Daily roundup](roundups/2026-12-20.md)
+- [AgenticAI daily analysis](AgenticAI/2026-12-20/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-12-20/sovereignty.md)
 
 ## Latest weekly synthesis: 2026-12-18
 

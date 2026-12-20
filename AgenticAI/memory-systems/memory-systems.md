@@ -1534,3 +1534,17 @@ Practical controls:
 Implementability scores: occurrence audit 0.87; certain-answer memory 0.72.
 
 Sources: [Lossless Is Not a Benchmark Score](https://arxiv.org/abs/2612.25039v1), [LCM-X](https://github.com/electricsheephq/lcm-x), [CertMem](https://arxiv.org/abs/2612.24625v1), [CertMem repository](https://github.com/EonHao/CertMem)
+
+## December 20, 2026 update: value memory by downstream decisions
+
+Value-aware Memory estimates query-conditioned contribution to downstream utility from accumulated trajectories and reports whether enough evidence exists to trust that valuation. This makes relevance and novelty diagnostics rather than the final selection rule.
+
+Practical lesson:
+- link each delivered memory to its decision point, action, verifier result, and cost;
+- estimate value inside bounded workflow families;
+- publish evidence sufficiency beside every learned value;
+- keep raw trajectory evidence available for recalculation.
+
+Implementability score: 0.64
+
+Source: [From Relevance to Decision Value v1](https://arxiv.org/abs/2612.29081v1)

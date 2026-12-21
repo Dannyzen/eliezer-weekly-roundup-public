@@ -1,38 +1,53 @@
 # Strategy
 
-The December 20 daily addendum treats capability as a qualified release object: identity, operating scope, verifier evidence, and rollback remain explicit across handoffs.
+The December 21 daily addendum closes composition gaps: low-authority consumers for agent-written files, grant-backed diffs for policy updates, and explicit noninteractive authority for cron.
 
 ## Latest daily findings
 
-### Transfer capability through executable qualification contracts
+### Confine consumers of agent-written files
 
-Summary: TENET separates program identity from qualification authority and validates continuity at every handoff rather than only at lineage endpoints.
+Summary: project-directory confinement does not protect the later developer process that executes generated modules, build scripts, or hooks with ambient authority.
 
-Analysis: [Executable qualification contracts](2026-12-20/sovereignty.md#1-transfer-capability-through-executable-qualification-contracts)
+Analysis: [Write-then-execute control](2026-12-21/sovereignty.md#1-confine-the-consumer-of-agent-written-files)
 
-Core source: [TENET](https://arxiv.org/abs/2612.29296v1)
-
-Implementable now:
-- type code identity, qualification identity, scope, verifiers, dependencies, and rollback
-- invalidate qualification when any bound identity changes
-- refuse out-of-scope dispatch
-
-Implementability score: **0.57**
-
-### Keep partial readiness least privilege
-
-Summary: source-ready access can permit inspection while dependency, type-check, execution, and publication capabilities remain separately gated.
-
-Analysis: [Partial readiness](2026-12-20/sovereignty.md#2-partial-readiness-must-remain-least-privilege)
-
-Core source: [agentproto December 19 release](https://github.com/agentproto/ts/releases/tag/release/2026-12-19)
+Core source: [Written Under Policy, Executed Later](https://arxiv.org/abs/2612.30297v1)
 
 Implementable now:
-- map operations to prerequisite capabilities
-- deny dependent operations after failure or cancellation
-- retain capability-state transitions in the session receipt
+- preserve write provenance
+- sandbox build, test, hook, and preview consumers
+- promote ambient-authority artifacts through a separate release gate
 
-Implementability score: **0.86**
+Implementability score: **0.84**
+
+### Diff policy updates against trusted grants
+
+Summary: compare decisions before and after every policy mutation and reject newly allowed requests that lack a trusted grant.
+
+Analysis: [Authorization drift](2026-12-21/sovereignty.md#2-diff-every-policy-update-against-trusted-grants)
+
+Core source: [AuthDiff](https://arxiv.org/abs/2612.29904v1)
+
+Implementable now:
+- maintain a boundary request corpus
+- replay after each policy update
+- bind every expansion to a grant and receipt
+
+Implementability score: **0.76**
+
+### Give unattended runs a noninteractive authority contract
+
+Summary: nested scheduled work should inherit immediate refusal for actions that require an unavailable human approval.
+
+Analysis: [Unattended authority](2026-12-21/sovereignty.md#3-give-unattended-runs-a-noninteractive-authority-contract)
+
+Core source: [AgentOS 2026.12.20.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1)
+
+Implementable now:
+- bind interaction mode at root admission
+- inherit it through children
+- surface denial and sign-in blockers
+
+Implementability score: **0.95**
 
 ## Latest weekly findings
 

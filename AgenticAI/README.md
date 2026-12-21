@@ -1,53 +1,38 @@
 # AgenticAI
 
-The December 20 daily addendum favors architectural restraint: optimize one agent first, value memory by downstream decisions, and expose runtime preparation as typed capability state.
+The December 21 daily addendum uses narrow mechanisms: exact sparse retrieval for rare memory identifiers and a fail-closed interaction contract for unattended work.
 
 ## Latest daily findings
 
-### Optimize one agent before multiplying it
+### Add exact sparse retrieval to conversational memory
 
-Summary: modern backbones matched or beat the tested multi-agent systems under comparable test-time compute, often with lower cost and latency.
+Summary: rare-token postings can recover source sessions that embedding-only retrieval blurs, without retrieval training or query-time GPU use.
 
-Analysis: [Single-agent control](2026-12-20/reasoning.md#1-optimize-one-agent-before-adding-more-agents)
+Analysis: [IMPRINT retrieval](2026-12-21/reasoning.md#1-add-exact-sparse-retrieval-to-conversational-memory)
 
-Core source: [controlled SAS and MAS comparison](https://arxiv.org/abs/2612.28759v1)
-
-Implementable now:
-- keep a compute-matched single-agent baseline
-- measure success, cost, latency, duplication, and integration failures
-- admit subagents only for measured mechanism-level gains
-
-Implementability score: **0.92**
-
-### Value memory by downstream decisions
-
-Summary: trajectory-grounded valuation estimates whether delivered memory changes downstream utility and reports evidence sufficiency.
-
-Analysis: [Decision-value memory](2026-12-20/reasoning.md#2-value-memory-by-downstream-decision-contribution)
-
-Core source: [Value-aware Memory](https://arxiv.org/abs/2612.29081v1)
+Core source: [IMPRINT](https://arxiv.org/abs/2612.30095v1)
 
 Implementable now:
-- link memory delivery to the next action and verifier result
-- estimate value inside bounded workflow families
-- retain reliability beside learned value
+- maintain IDF-weighted token-to-session postings
+- fuse sparse and dense candidates
+- test rare identifiers separately from paraphrase recall
 
-Implementability score: **0.64**
+Implementability score: **0.81**
 
-### Expose preparation as typed capability state
+### Fail closed when unattended approval is impossible
 
-Summary: source checkout, dependencies, and type checking can progress independently while commands wait for the exact capability they require.
+Summary: scheduled runs should refuse unreachable approvals immediately across nested workers and expose active work and identity blockers in one operator surface.
 
-Analysis: [Typed preparation state](2026-12-20/reasoning.md#3-expose-preparation-as-typed-capability-state)
+Analysis: [Unattended approval contract](2026-12-21/reasoning.md#2-make-unattended-approval-behavior-fail-closed-and-visible)
 
-Core source: [agentproto December 19 release](https://github.com/agentproto/ts/releases/tag/release/2026-12-19)
+Core source: [AgentOS 2026.12.20.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1)
 
 Implementable now:
-- model readiness per capability
-- bind commands to explicit prerequisites
-- preserve failure and cancellation receipts
+- type runs as attended or unattended
+- inherit the interaction contract through children
+- emit explicit denial and blocker receipts
 
-Implementability score: **0.88**
+Implementability score: **0.95**
 
 ## Latest weekly findings
 

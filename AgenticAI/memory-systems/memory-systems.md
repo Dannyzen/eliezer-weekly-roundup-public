@@ -857,6 +857,22 @@ WebArena-Drift shows that a retrieved procedure can remain relevant while becomi
 Implementability score: 0.82
 
 Source: [When Knowledge Goes Stale v1](https://arxiv.org/abs/2612.11614v1)
+## December 21, 2026 update: add exact sparse retrieval for rare identifiers
+
+IMPRINT uses an IDF-weighted token-to-session index to recover rare user-specific identifiers that embedding mean pooling can blur. The method needs no retrieval training, indexing-time LLM calls, or query-time GPU use and can run beside existing dense retrieval.
+
+Practical lesson:
+- preserve exact normalized token postings to source sessions;
+- fuse sparse and dense candidates rather than replacing either blindly;
+- test rare identifiers, paraphrases, typos, and conflicts as separate slices;
+- retain source-session identity through consolidation.
+
+The paper reports gains on LoCoMo and LongMemEval, but no public implementation repository was resolved during this scan.
+
+Implementability score: 0.81
+
+Source: [IMPRINT v1](https://arxiv.org/abs/2612.30095v1)
+
 ## Working conclusion
 
 The next generation of agents will be differentiated less by how eloquently they speak and more by how faithfully and safely they remember. The winning systems will preserve evidence, route memory writes explicitly, retrieve context adaptively, abstain when memory is unsafe, validate high-value writes, make retention and pruning decisions replayable, query local graphs when code structure matters, promote only the right lessons into durable guidance, attach enough context for updates and temporal reasoning, choose abstraction levels that transfer across tasks, keep the most sensitive memory close to the user and under policy control, run durable memory through a governed database-backed state core, separate evaluation memory from user-facing memory, measure whether memories remain usable under scale, budgets, and writeback review, expose operation-level provenance, make reasoning history diffable, test belief-state stay/update/isolate decisions, gate retrieval by policy, resolve contradictions with bitemporal evidence, evaluate memory against heterogeneous evolving source streams, and defend memory write/read paths against poisoning so failures can be traced instead of guessed.

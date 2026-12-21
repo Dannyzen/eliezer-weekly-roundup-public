@@ -753,6 +753,20 @@ Sources:
 - [AgenticRV paper v1](https://arxiv.org/abs/2610.19818v1)
 - [AgenticRV repository](https://github.com/AngeloFerrando/agentic-rv)
 
+## December 21, 2026 update: type unattended authority explicitly
+
+AgentOS 2026.12.20.post1 makes scheduled jobs refuse approval-required actions immediately across nested workers instead of waiting for absent operator input. The reusable control is an interaction mode bound at root admission and inherited by every child.
+
+Practical lesson:
+- distinguish attended and unattended runs;
+- make unreachable approvals explicit denials;
+- propagate the interaction contract through nested workers;
+- expose active work and identity blockers in one operator view.
+
+Implementability score: 0.95
+
+Source: [AgentOS 2026.12.20.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1)
+
 ## Working conclusion
 
 Runtime governance is not a niche enterprise concern. It is the natural consequence of giving agents durable memory, tool access, repository permissions, CI/CD authority, local storage, plugins, delegated secrets, shared inference infrastructure, sandboxed execution environments, mutable skills, router paths, workflow definitions that compile into automations, broker-mediated mutation paths, authority manifests, and revocable capability handles. The control plane has to move into runtime: inventory the agents, bind identity and scope, manage execution environments, preserve trace evidence, enforce valid next transitions before privileged tools execute, calibrate trust from outcomes, test trajectory-level guardrails offline, budget the guardrails themselves, record serving conditions for replayability, constrain network and inference routes, keep skills immutable while active, and keep tainted inputs from silently becoming trusted agent instructions or script data.

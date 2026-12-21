@@ -225,6 +225,20 @@ This turns memory governance from a security afterthought into a visible product
 - [SkillRelay](https://arxiv.org/abs/2610.13227v1): files, caches, configurations, and records can relay influence into later skills and sessions.
 - [Scoped Verification for Reliable Long-Horizon Agentic Context Evolution](https://arxiv.org/abs/2607.09175v1): learned persistent guidance needs graph-validated promotion and rollback.
 
+## December 21, 2026 update: confine the later consumer
+
+The write-then-execute join shows that a permitted project write can acquire developer authority when a later build, import, test, hook, or preview consumes it. Release lists alone either admitted payload-bearing files or broke legitimate handoffs in the evaluated workload. Running consuming commands without the developer home or network protected the tested ambient assets while preserving handoffs that needed no ambient authority.
+
+Practical lesson:
+- preserve agent-write provenance across build steps;
+- sandbox consumers, not only tool servers;
+- remove ambient credentials and network by default;
+- diff outputs and require a separate publication gate.
+
+Implementability score: 0.84
+
+Source: [Written Under Policy, Executed Later v1](https://arxiv.org/abs/2612.30297v1)
+
 ## Working conclusion
 
 Persistent memory and scheduled work are delayed execution surfaces. The control plane should admit, label, resurface, authorize, and audit them as policy-bearing objects. CarryoverBench supplies the best current regression shape, while Hermes supplies the immediate place to prove the control.

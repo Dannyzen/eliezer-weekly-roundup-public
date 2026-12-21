@@ -164,3 +164,17 @@ The compaction gate blocked attacker actions in 40 attacked episodes. The permis
 Implementability score: 0.77
 
 Sources: [authorization across compaction](https://arxiv.org/abs/2611.32194v1), [permission replies and policy administration](https://arxiv.org/abs/2611.32195v1)
+
+## December 21, 2026 update: measure authorization drift
+
+AuthDiff treats every policy mutation as a testable semantic diff. It replays the same boundary requests before and after an update, then rejects newly allowed requests that lack a trusted grant. This catches authority widening even when the task succeeds and prompt injections appear blocked.
+
+Practical lesson:
+- maintain a stable boundary request corpus;
+- replay it after every policy mutation;
+- require grant provenance for every expansion;
+- store the policy diff, replay outcomes, and activation decision together.
+
+Implementability score: 0.76
+
+Source: [AuthDiff v1](https://arxiv.org/abs/2612.29904v1)

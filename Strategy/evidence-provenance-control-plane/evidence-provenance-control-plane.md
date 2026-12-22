@@ -435,3 +435,9 @@ The study's strongest improvement depended on high detector recall and weakened 
 Implementability score: 0.82
 
 Sources: [When Redaction Breaks Debugging](https://arxiv.org/abs/2612.23685v1), [repository](https://github.com/chaitanyaanneresearch-blip/when-redaction-breaks-debugging), [Zenodo artifact](https://doi.org/10.5281/zenodo.25220521)
+
+## 2026-12-22: Bind exact action arguments to trusted evidence
+
+Provenance-grounded enforcement checks whether trusted records retrieved during the case support the exact argument of a high-impact tool call before commit. A tool type or allowlist is insufficient when attacker-controlled text can choose a legitimate tool's target. Preserve the evidence, argument derivation, policy verdict, current-state reconciliation, and effect receipt as one trace.
+
+Sources: [paper](https://arxiv.org/abs/2612.34533v1), [artifact](https://github.com/nikos-kekatos/provenance-grounded-soc-enforcement)

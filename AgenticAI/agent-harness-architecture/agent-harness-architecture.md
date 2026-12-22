@@ -2060,3 +2060,9 @@ The Qwen4 Pi adapter is trained across low, high, and xhigh reasoning modes and 
 Implementability score: 0.72
 
 Sources: [Qwen4 harness adapters](https://huggingface.co/blog/qwen4-harness-adapters), [adapter model card](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted)
+
+## 2026-12-22: Executable contracts and final-state graders
+
+KiroLean narrows formal verification to harness invariants and connects proof counterexamples to differential tests and repairs. CloudOpsBench complements that model-level evidence with environment-level grading across final state, unsafe intermediate actions, and cost. The combined pattern is model narrow invariants, replay counterexamples, then grade the real effect independently.
+
+Sources: [KiroLean](https://arxiv.org/abs/2612.33911v1), [CloudOpsBench](https://arxiv.org/abs/2612.35297v1)

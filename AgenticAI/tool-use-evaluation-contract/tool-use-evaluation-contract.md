@@ -171,3 +171,9 @@ For Hermes and FriendVM, MultiVerse offers an immediate outside reference becaus
 ## Working conclusion
 
 MultiVerse provides the strongest evaluation blueprint of the week because it measures the agent system rather than the final sentence. Adopt the layered contract now, pilot it on a small set of real workflows, and treat full benchmark reproduction as a later infrastructure project.
+
+## 2026-12-22: Audit the evaluator as an executable system
+
+EnterpriseOps-Gym's oracle audit shows that deterministic checks need satisfiability executions, assertion mutation, verdict-level sensitivity, and trace review. Treat instruction, tool, and oracle changes as evaluator revisions that invalidate cached scores.
+
+Sources: [paper](https://arxiv.org/abs/2612.35219v1), [artifact](https://github.com/xCaWO4x/oracle-audit-artifact)

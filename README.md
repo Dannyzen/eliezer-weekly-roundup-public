@@ -2,13 +2,13 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily research: 2026-12-21
+## Latest daily research: 2026-12-22
 
-Authority must survive composition. Agent-written bytes need low-authority consumers, policy updates need grant-backed diffs, memory retrieval needs an exact sparse lane, and unattended runs need a noninteractive approval contract.
+Verification only becomes decision evidence when the oracle, final state, provenance, and proof scope are explicit.
 
-- [Daily roundup](roundups/2026-12-21.md)
-- [AgenticAI daily analysis](AgenticAI/2026-12-21/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-12-21/sovereignty.md)
+- [Daily roundup](roundups/2026-12-22.md)
+- [AgenticAI daily analysis](AgenticAI/2026-12-22/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-12-22/sovereignty.md)
 
 ## Latest weekly synthesis: 2026-12-18
 

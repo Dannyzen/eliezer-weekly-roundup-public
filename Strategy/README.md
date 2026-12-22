@@ -1,53 +1,40 @@
 # Strategy
 
-The December 21 daily addendum closes composition gaps: low-authority consumers for agent-written files, grant-backed diffs for policy updates, and explicit noninteractive authority for cron.
+The December 22 daily addendum requires exact trusted evidence for high-impact action arguments and limits every verification artifact to the proposition it actually proves.
 
 ## Latest daily findings
 
-### Confine consumers of agent-written files
+### Require provenance-grounded evidence before action
 
-Summary: project-directory confinement does not protect the later developer process that executes generated modules, build scripts, or hooks with ambient authority.
+Summary: a runtime monitor checked that trusted evidence retrieved by the assistant supported each exact SOC action target before commit.
 
-Analysis: [Write-then-execute control](2026-12-21/sovereignty.md#1-confine-the-consumer-of-agent-written-files)
+Analysis: [Provenance-grounded enforcement](2026-12-22/sovereignty.md#1-require-provenance-grounded-evidence-before-every-high-impact-action)
 
-Core source: [Written Under Policy, Executed Later](https://arxiv.org/abs/2612.30297v1)
-
-Implementable now:
-- preserve write provenance
-- sandbox build, test, hook, and preview consumers
-- promote ambient-authority artifacts through a separate release gate
-
-Implementability score: **0.84**
-
-### Diff policy updates against trusted grants
-
-Summary: compare decisions before and after every policy mutation and reject newly allowed requests that lack a trusted grant.
-
-Analysis: [Authorization drift](2026-12-21/sovereignty.md#2-diff-every-policy-update-against-trusted-grants)
-
-Core source: [AuthDiff](https://arxiv.org/abs/2612.29904v1)
+Core source: [Provenance-Grounded Runtime Enforcement](https://arxiv.org/abs/2612.34533v1)
 
 Implementable now:
-- maintain a boundary request corpus
-- replay after each policy update
-- bind every expansion to a grant and receipt
+- source and trust labels on observations
+- structured evidence citations for action arguments
+- pre-commit temporal policy evaluation
+- current-state reconciliation and effect receipts
 
-Implementability score: **0.76**
+Implementability score: **0.72**
 
-### Give unattended runs a noninteractive authority contract
+### Treat verification evidence as scoped authority
 
-Summary: nested scheduled work should inherit immediate refusal for actions that require an unavailable human approval.
+Summary: passing SQL, formal proofs, and final-state graders establish different propositions and cannot substitute for authorization, safety, or semantic correctness.
 
-Analysis: [Unattended authority](2026-12-21/sovereignty.md#3-give-unattended-runs-a-noninteractive-authority-contract)
+Analysis: [Scoped verification authority](2026-12-22/sovereignty.md#2-treat-verification-evidence-as-authority-only-within-its-scope)
 
-Core source: [AgentOS 2026.12.20.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1)
+Core sources: [Oracle audit](https://arxiv.org/abs/2612.35219v1), [KiroLean](https://arxiv.org/abs/2612.33911v1), [CloudOpsBench](https://arxiv.org/abs/2612.35297v1)
 
 Implementable now:
-- bind interaction mode at root admission
-- inherit it through children
-- surface denial and sign-in blockers
+- explicit proposition per check
+- source revision and environment binding
+- no score reuse after contract changes
+- separate satisfiability, correctness, safety, cost, and authorization verdicts
 
-Implementability score: **0.95**
+Implementability score: **0.86**
 
 ## Latest weekly findings
 
@@ -59,12 +46,6 @@ Analysis: [Consumable execution leases](2026-12-18/sovereignty.md#1-convert-expl
 
 Core sources: [CapProof](https://arxiv.org/abs/2612.28569v1), [CallDiff](https://arxiv.org/abs/2612.17987v1)
 
-Implementable now:
-- canonical action schemas
-- append-only authority ledgers
-- one-action sink-checked leases
-- effect reconciliation before retry
-
 Implementability score: **0.67**
 
 ### Compile least privilege from prerequisites and cumulative state
@@ -74,11 +55,6 @@ Summary: semantic tool relevance is insufficient. Compile prerequisite-complete 
 Analysis: [Least-privilege action compilation](2026-12-18/sovereignty.md#2-compile-least-privilege-from-prerequisites-and-cumulative-state)
 
 Core sources: [ClosurePlan](https://arxiv.org/abs/2612.24421v1), [Delegation state](https://arxiv.org/abs/2612.18401v1)
-
-Implementable now:
-- typed tool prerequisites, effects, and risk classes
-- AND-OR closure before model exposure
-- workflow-wide budgets and provenance labels
 
 Implementability score: **0.69**
 
@@ -90,26 +66,15 @@ Analysis: [Issue-blind security review](2026-12-18/sovereignty.md#3-separate-the
 
 Core source: [AgentTrickster](https://arxiv.org/abs/2612.26660v1)
 
-Implementable now:
-- patch-only security review
-- independent changed-behavior analysis
-- static, regression, exploit-oriented, and human checks
-
 Implementability score: **0.83**
 
 ### Parallel work needs validated publication
 
-Summary: isolated workers can be merged safely only when deterministic operations replay against accepted state and changed model inputs invalidate reuse. External effects remain the hard boundary.
+Summary: isolated workers can be merged safely only when deterministic operations replay against accepted state and changed model inputs invalidate reuse.
 
 Analysis: [Validated publication](2026-12-18/sovereignty.md#4-parallel-work-needs-a-validated-publication-protocol)
 
 Core source: [TMerge](https://arxiv.org/abs/2612.14219v1)
-
-Implementable now:
-- isolated workspaces and transaction logs
-- deterministic replay against the accepted base
-- exact input comparison before model-output reuse
-- external effects excluded until reconciliation exists
 
 Implementability score: **0.48**
 

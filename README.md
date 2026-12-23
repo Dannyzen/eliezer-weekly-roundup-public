@@ -2,13 +2,13 @@
 
 A living research system for agent runtimes, evaluation, memory, authority, orchestration, and sovereign infrastructure. The repository favors primary evidence and implementable control patterns over generic AI news.
 
-## Latest daily research: 2026-12-22
+## Latest daily research: 2026-12-23
 
-Verification only becomes decision evidence when the oracle, final state, provenance, and proof scope are explicit.
+Today’s strongest work treats dynamic intent, interacting requirements, conflicting memory, and delegated authority as governed state transitions rather than static prompts or final scores.
 
-- [Daily roundup](roundups/2026-12-22.md)
-- [AgenticAI daily analysis](AgenticAI/2026-12-22/reasoning.md)
-- [Strategy daily analysis](Strategy/2026-12-22/sovereignty.md)
+- [Daily roundup](roundups/2026-12-23.md)
+- [AgenticAI daily analysis](AgenticAI/2026-12-23/reasoning.md)
+- [Strategy daily analysis](Strategy/2026-12-23/sovereignty.md)
 
 ## Latest weekly synthesis: 2026-12-18
 

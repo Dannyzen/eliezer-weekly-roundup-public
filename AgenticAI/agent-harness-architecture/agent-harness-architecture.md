@@ -2066,3 +2066,17 @@ Sources: [Qwen4 harness adapters](https://huggingface.co/blog/qwen4-harness-adap
 KiroLean narrows formal verification to harness invariants and connects proof counterexamples to differential tests and repairs. CloudOpsBench complements that model-level evidence with environment-level grading across final state, unsafe intermediate actions, and cost. The combined pattern is model narrow invariants, replay counterexamples, then grade the real effect independently.
 
 Sources: [KiroLean](https://arxiv.org/abs/2612.33911v1), [CloudOpsBench](https://arxiv.org/abs/2612.35297v1)
+
+## December 23, 2026 update: harnesses must preserve changing intent and interacting requirements
+
+Two fresh evaluations expose the same harness defect. Human-Grounded User Dynamics shows that final task completion hides local failures when users revise constraints, request verification, or withhold approval. DeepSWE-Pro shows that individually passing behaviors can still violate shared constraints across a patch.
+
+Practical lesson:
+- model user state transitions and requirement dependencies explicitly;
+- grade local turns and individual behaviors;
+- add joint checks for approval, consistency, atomicity, recovery, and compatibility;
+- keep final outcome as a separate score.
+
+Implementability score: 0.84
+
+Sources: [Human-Grounded User Dynamics v1](https://arxiv.org/abs/2612.36176v1), [DeepSWE-Pro v1](https://arxiv.org/abs/2612.37611v1)

@@ -1564,3 +1564,20 @@ Practical lesson:
 Implementability score: 0.64
 
 Source: [From Relevance to Decision Value v1](https://arxiv.org/abs/2612.29081v1)
+
+## December 23, 2026 update: memory maintenance needs conflict contracts
+
+BeliefGraph makes write-time repair a distinct memory layer. A conflict detector follows cross-topic dependencies, deterministic code applies the team contract, and the evaluation separates detection, durable resolution, serving, and answering.
+
+Practical lesson:
+- preserve current truth above append-only evidence;
+- track author, time, source, and dependency links;
+- supersede same-author facts deterministically;
+- preserve multi-author disagreement until a named person decides;
+- never let a correct answer hide an unrepaired store.
+
+Artifact caveat: no dedicated public implementation repository was linked or found.
+
+Implementability score: 0.64
+
+Source: [BeliefGraph v1](https://arxiv.org/abs/2612.36217v1)

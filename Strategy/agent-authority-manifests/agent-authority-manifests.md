@@ -190,3 +190,19 @@ A durable authority manifest should root permission in a typed owner grant, pres
 Implementability score: 0.67
 
 Source: [CapProof v1](https://arxiv.org/abs/2612.28569v1)
+
+## December 23, 2026 update: standing authority must narrow to one task
+
+AgentGuard distinguishes the agent's signed standing authority from the task authority compiled for one user request. An external policy decision point checks each proposed invocation, so compromised reasoning cannot expand the grant by itself.
+
+Practical lesson:
+- identify the agent as a principal distinct from the user;
+- bind delegation and request to signatures, nonce, and expiry;
+- require task authority to be contained within standing authority;
+- enforce outside the model and attach premises to the effect receipt.
+
+Weakness: the reported enforcement path costs 5.6 times episode time, grows context about 14%, and has no linked public implementation. Start with deterministic policies for high-impact action classes.
+
+Implementability score: 0.46
+
+Source: [AgentGuard v1](https://arxiv.org/abs/2612.36688v1)

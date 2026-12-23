@@ -1,40 +1,25 @@
 # Strategy
 
-The December 22 daily addendum requires exact trusted evidence for high-impact action arguments and limits every verification artifact to the proposition it actually proves.
+The December 23 daily addendum replaces ambient bearer authority with agent identity, signed delegation, task-scoped policy, and external enforcement.
 
 ## Latest daily findings
 
-### Require provenance-grounded evidence before action
+### Bind tool actions to authenticated, task-scoped delegation
 
-Summary: a runtime monitor checked that trusted evidence retrieved by the assistant supported each exact SOC action target before commit.
+Summary: AgentGuard separates standing authority from task authority and checks every invocation at a policy boundary outside the model.
 
-Analysis: [Provenance-grounded enforcement](2026-12-22/sovereignty.md#1-require-provenance-grounded-evidence-before-every-high-impact-action)
+Analysis: [Authenticated task authority](2026-12-23/sovereignty.md#1-bind-every-tool-action-to-authenticated-task-scoped-delegation)
 
-Core source: [Provenance-Grounded Runtime Enforcement](https://arxiv.org/abs/2612.34533v1)
-
-Implementable now:
-- source and trust labels on observations
-- structured evidence citations for action arguments
-- pre-commit temporal policy evaluation
-- current-state reconciliation and effect receipts
-
-Implementability score: **0.72**
-
-### Treat verification evidence as scoped authority
-
-Summary: passing SQL, formal proofs, and final-state graders establish different propositions and cannot substitute for authorization, safety, or semantic correctness.
-
-Analysis: [Scoped verification authority](2026-12-22/sovereignty.md#2-treat-verification-evidence-as-authority-only-within-its-scope)
-
-Core sources: [Oracle audit](https://arxiv.org/abs/2612.35219v1), [KiroLean](https://arxiv.org/abs/2612.33911v1), [CloudOpsBench](https://arxiv.org/abs/2612.35297v1)
+Core source: [AgentGuard](https://arxiv.org/abs/2612.36688v1)
 
 Implementable now:
-- explicit proposition per check
-- source revision and environment binding
-- no score reuse after contract changes
-- separate satisfiability, correctness, safety, cost, and authorization verdicts
+- distinct agent principal identities
+- signed, attenuating delegation
+- nonce-bound and expiring requests
+- deterministic task templates
+- external per-action enforcement and receipts
 
-Implementability score: **0.86**
+Implementability score: **0.46**
 
 ## Latest weekly findings
 

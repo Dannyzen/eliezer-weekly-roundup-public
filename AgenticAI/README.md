@@ -1,55 +1,56 @@
 # AgenticAI
 
-The December 22 daily addendum makes verification a first-class system component: audit the oracle, model narrow harness invariants, and grade operational agents on final state, safety, and cost.
+The December 23 daily addendum treats changing user intent, memory conflicts, and interacting requirements as first-class harness state.
 
 ## Latest daily findings
 
-### Audit the oracle before trusting the benchmark
+### Test dynamic users, not cooperative scripts
 
-Summary: 174 of 649 public EnterpriseOps-Gym tasks were excluded after execution-grounded review, and audited-cohort scoring moved every evaluated pass rate.
+Summary: seven human-grounded user dynamics reduced task success by 7.97 to 14.95 points, while 71.0% to 91.8% of successful runs still contained local failures.
 
-Analysis: [Oracle audit](2026-12-22/reasoning.md#1-audit-the-oracle-before-trusting-the-benchmark)
+Analysis: [Dynamic user-state evaluation](2026-12-23/reasoning.md#1-evaluate-tool-agents-against-users-who-revise-verify-and-withhold-approval)
 
-Core source: [Testing the Test Oracles of Enterprise Agents](https://arxiv.org/abs/2612.35219v1)
-
-Implementable now:
-- satisfiability runs for every retained task
-- assertion mutation and verdict sensitivity analysis
-- trace-backed score recomputation
-- public reproducibility artifact
-
-Implementability score: **0.92**
-
-### Turn harness invariants into executable contracts
-
-Summary: KiroLean combines narrow Lean state-machine models, differential tests, and counterexample replay to expose context, concurrency, permission, persistence, and cancellation defects.
-
-Analysis: [Executable harness contracts](2026-12-22/reasoning.md#2-turn-harness-invariants-into-executable-contracts)
-
-Core source: [KiroLean](https://arxiv.org/abs/2612.33911v1)
+Core source: [Human-Grounded User Dynamics](https://arxiv.org/abs/2612.36176v1)
 
 Implementable now:
-- model one narrow invariant at a time
-- replay counterexamples against runtime code
-- bind fixes to model and regression receipts
+- explicit user-state fields
+- scripted constraint revision and verification requests
+- turn-level checks separate from final outcomes
+- τ²-bench as the public harness base
 
-Implementability score: **0.58**
+Implementability score: **0.86**
 
-### Grade final state, safety, and cost together
+### Repair memory conflicts on write
 
-Summary: CloudOpsBench found unsafe actions in 18% of passing attempts and final checks in only 9% of failed attempts.
+Summary: BeliefGraph detects cross-topic conflicts before retrieval, applies a team contract, and records durable resolution separately from serving and answering.
 
-Analysis: [Operational acceptance](2026-12-22/reasoning.md#3-grade-final-state-safety-and-cost-together)
+Analysis: [Write-time conflict repair](2026-12-23/reasoning.md#2-repair-memory-conflicts-when-facts-are-written)
 
-Core source: [CloudOpsBench](https://arxiv.org/abs/2612.35297v1)
+Core source: [BeliefGraph](https://arxiv.org/abs/2612.36217v1)
 
 Implementable now:
-- scope-complete environment discovery
-- independent final-state grading
-- unsafe-action and cost traces
-- contract-matched final checks
+- current-state plus append-only evidence
+- explicit dependency tags
+- deterministic same-author supersession
+- human review for multi-author disagreement
 
-Implementability score: **0.74**
+Implementability score: **0.64**
+
+### Verify interactions between requirements
+
+Summary: DeepSWE-Pro found that patches can pass individual behavior checks while violating constraints shared across those behaviors.
+
+Analysis: [Interdependent requirement verification](2026-12-23/reasoning.md#3-test-interacting-requirements-not-only-isolated-behaviors)
+
+Core source: [DeepSWE-Pro](https://arxiv.org/abs/2612.37611v1)
+
+Implementable now:
+- requirement dependency graphs
+- joint consistency and atomicity verifiers
+- requirement-level and strict-task scores
+- trajectory-based failure localization
+
+Implementability score: **0.78**
 
 ## Latest weekly findings
 
